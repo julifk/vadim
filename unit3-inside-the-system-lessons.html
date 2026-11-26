@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3: Inside the system</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1621;--card:#16212e;--ink:#dbe4ee;--mut:#8a9bb0;--acc:#5ad1e6;--amb:#f4b860;--line:#26364a;--ok:#7bd88f;--no:#ff7b72;--mono:"JetBrains Mono","SF Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:880px;margin:auto;padding:30px 20px 0}
+h1,h2,h4{font-family:var(--mono);font-weight:600}
+h1{font-size:1.7rem;margin:0 0 18px}
+h1:before{content:"> ";color:var(--acc)}
+h2{font-size:1.15rem;color:var(--amb);margin:22px 0 4px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:.95rem var(--mono);color:var(--mut);background:transparent;border:1px solid transparent;border-bottom:0;padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card);color:var(--acc);border-color:var(--line);box-shadow:inset 0 2px 0 var(--acc)}
+main{max-width:880px;margin:auto;padding:0 20px 60px}
+.aim{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:8px;padding:10px 16px;margin:12px 0}
+.aim b{font-family:var(--mono);color:var(--amb)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.stage>summary{padding:13px 16px;cursor:pointer;font-weight:600;display:flex;gap:10px;justify-content:space-between;list-style:none;flex-wrap:wrap}
+.stage>summary::-webkit-details-marker{display:none}
+.stage>summary:before{content:"▸";color:var(--acc);margin-right:8px}
+.stage[open]>summary:before{content:"▾"}
+.stage>summary span:nth-child(1){flex:1 1 260px}
+.min{font:.85rem var(--mono);color:var(--mut)}
+.sk{font:.8rem var(--mono);color:var(--bg);background:var(--acc);border-radius:10px;padding:0 9px;margin-right:6px}
+.in{padding:0 16px 16px}
+.w{border-top:1px dashed var(--line);padding:12px 0}
+.w h4{margin:0 0 6px;font-size:.95rem;color:var(--acc)}
+.w ul{margin:0;padding-left:20px}
+.w li{margin:3px 0}
+.r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;flex-wrap:wrap}
+.r>span{flex:1 1 280px}
+input.g{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%;width:10em}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;padding:3px;border:1px solid transparent;border-radius:8px}
+.cb{font:.85rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+.cb:hover{border-color:var(--acc)}
+.cb.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.ok{border-color:var(--ok)!important;background:#16301f!important}
+.no{border-color:var(--no)!important;background:#3a1b1d!important}
+button.b{font:.85rem var(--mono);border:1px solid var(--acc);color:var(--acc);background:transparent;padding:5px 12px;border-radius:6px;cursor:pointer;margin:8px 8px 0 0}
+button.b:hover{background:var(--acc);color:var(--bg)}
+button.sm{margin:0 6px 0 0;padding:2px 8px}
+.ans{display:none;color:var(--ok);font-size:.93rem;margin-top:3px}
+.open .ans{display:block}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.bank b{font:.85rem var(--mono);color:var(--amb);border:1px solid var(--amb);border-radius:14px;padding:2px 10px;font-weight:400;cursor:pointer}
+.bank b:hover{background:var(--amb);color:var(--bg)}
+.ex code{color:var(--amb);font-family:var(--mono)}
+.vt{padding:4px 0}
+.vt b{color:var(--amb)}
+.sc,.note{color:var(--mut);font:.85rem var(--mono)}
+.note{margin:0 0 8px}
+.txt{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.pics figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0a111a}
+.pics figcaption{font:.85rem var(--mono);color:var(--acc);padding:4px 10px}
+svg.d{display:block;width:100%;height:auto;background:#0a111a;border:1px solid var(--line);border-radius:8px}
+.pics svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.ad{background:#0a111a;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:8px 16px;max-width:460px}
+.ad h4{font-size:1.05rem;color:var(--amb)}
+.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem}
+.tb th,.tb td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.tb th{color:var(--amb);font-family:var(--mono);font-weight:600}
+.step{font:600 .9rem var(--mono);color:var(--amb);margin:0 0 8px}
+.chunk{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 10px}
+.chunk h5{margin:0 0 4px;font:600 .9rem var(--mono);color:var(--acc)}
+.chunk p{margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px}
+.cols .chunk{margin:0}
+.cap{color:var(--mut);font-size:.9rem;margin:6px 0 0}
+.w.nums h4{color:var(--amb)}
+.w.nums .r{display:inline-flex;width:50%;min-width:230px}
+.w.nums .r>span{flex:1}
+</style>
+</head>
+<body>
+<header>
+<h1>Unit 3: Inside the system</h1>
+<p style="margin:-8px 0 14px"><a href="index.html" style="color:var(--acc);font:.9rem var(--mono)">&lt; back to contents</a></p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-l="1">lesson_01</button>
+<button class="tab" role="tab" data-l="2">lesson_02</button>
+<button class="tab" role="tab" data-l="3">lesson_03</button>
+<button class="tab" role="tab" data-l="4">lesson_04</button>
+</div>
+</header>
+<main id="app"></main>
+<script>
+/* ---------- pronunciation (British English voice of the browser) ---------- */
+const SP={CPU:"C P U",SSD:"S S D",GPU:"G P U",PDA:"P D A",USB:"U S B","USB port":"U S B port","USB ports":"U S B ports","USB-C":"U S B C",RAM:"ram","DVD drive":"D V D drive",PC:"P C","desktop PC":"desktop P C","tablet PC":"tablet P C"};
+let voices=[];
+if("speechSynthesis" in window){const lv=()=>{voices=speechSynthesis.getVoices()};lv();speechSynthesis.onvoiceschanged=lv}
+function spk(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(SP[t]||t);u.lang="en-GB";const v=voices.find(x=>/^en[-_]GB$/i.test(x.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}
+const spb=t=>`<button type="button" class="b sm" data-s="${t}" aria-label="Listen: ${t}">🔊</button>`;
+const bank=a=>`<div class="bank">${a.map(x=>`<b data-s="${x}" role="button" tabindex="0" title="Click to hear it">🔊 ${x}</b>`).join("")}</div>`;
+const terms=a=>`<div class="ex">${a.map(t=>`<div class="vt">${spb(t[0])}<b>${t[1]||t[0]}</b>: ${t[2]} <i>Example: ${t[3]}</i></div>`).join("")}</div>`;
+/* ---------- pictures ---------- */
+Object.assign(SP,{NPU:"N P U",ALU:"A L U",ROM:"rom",BIOS:"bye-oss",ASCII:"ass-key",DIMM:"dim",DIMMs:"dims",GHz:"gigahertz","OLED display":"O L E D display",byte:"bite","Wi-Fi 6":"Wi-Fi six"});
+const AR='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f4b860"/></marker></defs>';
+const tx=(x,y,t,c,s,a)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" font-size="${s||12}" fill="${c||"#dbe4ee"}">${t}</text>`;
+const rc=(x,y,w,h,st,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${f||"#0e1621"}" stroke="${st||"#8fb3d9"}"/>`;
+const AD=`<div class="ad"><h4>NovaBook Pro 14</h4><ul><li>12-core processor at 3.4 GHz</li><li>16 GB RAM, expandable to 32 GB</li><li>1 TB SSD</li><li>14-inch OLED display, Wi-Fi 6 and USB-C ports</li><li>Comes with Windows 11 Pro</li></ul></div>`;
+const bits=(x,y,t)=>tx(x,y,t,"#7fe0f0",13).replace('<text','<text letter-spacing="3" font-weight="700"');
+const FIG1=`<svg class="d" viewBox="0 0 560 290" role="img" aria-label="Fig. 1: the CPU with control unit, ALU and registers, connected by a bus to main memory">${AR}
+${rc(10,10,270,250,"#5ad1e6","#16212e")}${tx(20,28,"Central processing unit (CPU)","#f4b860",12,"start")}
+${rc(30,38,220,28)}${tx(140,57,"Control unit")}${rc(30,74,220,28)}${tx(140,93,"Arithmetic logic unit (ALU)")}
+${rc(30,110,220,138)}${tx(140,128,"Registers","#f4b860")}${tx(40,150,"PC","#8a9bb0",11,"start")}${bits(140,168,"00000001")}${tx(40,192,"IR","#8a9bb0",11,"start")}${bits(140,210,"00011000")}${tx(140,238,"PC = next · IR = current","#8a9bb0",10)}
+${rc(340,20,200,190,"#5ad1e6","#16212e")}${tx(440,40,"Main memory","#f4b860")}${bits(440,70,"00011000")}${bits(440,105,"11101000")}${bits(440,140,"00001000")}${bits(440,175,"00000011")}
+<path d="M282 130 H338" stroke="#f4b860" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>${tx(310,120,"bus","#dbe4ee",12)}${tx(280,282,"The CPU is built into a single microprocessor chip.","#8a9bb0",10,"middle")}</svg>`;
+const bl=(n,x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#0e1621" stroke="#f4b860" stroke-dasharray="4"/>${tx(x+w/2,y+h/2+5,"("+n+")","#f4b860",14)}`;
+const bo=(x,y,w,h,l)=>rc(x,y,w,h)+l.map((t,i)=>Array.isArray(t)?tx(x+w/2,y+20+i*20,t[0],"#f4b860",14):tx(x+w/2,y+20+i*20,t)).join("");
+const LN=(d)=>`<path d="${d}" stroke="#5ad1e6" stroke-width="2" fill="none"/>`;
+const PCS=`<svg class="d" viewBox="0 0 720 400" role="img" aria-label="Diagram of a PC system with ten numbered gaps">
+${bo(260,8,120,30,["PC system"]).replace(/y="28"/,'y="28"')}${LN("M320 38 V52 M140 52 H500 M140 52 V70 M500 52 V70")}
+${bl(1,80,70,120,30)}${tx(140,118,"Programs, e.g. graphics","#8a9bb0",11)}${tx(140,133,"package, web browser","#8a9bb0",11)}
+${bl(2,440,70,120,30)}${tx(508,118,"Mechanical and","#8a9bb0",11,"start")}${tx(508,133,"electronic equipment","#8a9bb0",11,"start")}
+${LN("M500 100 V150 M75 150 H500 M75 150 V165 M205 150 V165")}
+${bl(3,20,165,110,30)}${tx(75,212,"The ‘brain’ of","#8a9bb0",11)}${tx(75,227,"the computer","#8a9bb0",11)}
+${bo(150,165,110,30,["Main memory"])}
+${bl(4,440,165,120,30)}${tx(508,212,"Physical units attached","#8a9bb0",11,"start")}${tx(508,227,"to the computer","#8a9bb0",11,"start")}
+${LN("M205 195 V240 M140 240 H270 M140 240 V250 M270 240 V250")}
+${bl(5,95,250,90,30)}${bo(225,250,90,30,["ROM"])}
+${LN("M500 195 V240 M385 240 H625 M385 240 V250 M505 240 V250 M625 240 V250")}
+${bl(6,335,250,100,30)}${bo(445,250,120,30,["Output devices"])}${bl(7,575,250,100,30)}
+${LN("M385 280 V300 M505 280 V300 M625 280 V300")}
+${bo(335,300,100,54,["Keyboard",["(8)"]])}${bo(445,300,120,54,[["(9)"],"Printer"])}${bo(575,300,100,80,[["(10)"],"DVD drive","Flash drive"])}</svg>`;
+const BYTE=`<div class="txt" style="margin-top:8px"><p style="margin:0">One byte (8 bits): <b style="font-family:var(--mono);color:var(--acc);letter-spacing:3px">01000011</b> = the letter C. A is 01000001 and B is 01000010.</p></div>`;
+const UNITS=`<table class="tb"><tr><th>Unit of memory</th><th>Abbreviation</th><th>Exact memory amount</th></tr><tr><td>Binary digit</td><td>bit, b</td><td>1 or 0</td></tr><tr><td>Byte</td><td>B</td><td>8 bits</td></tr><tr><td>Kilobyte</td><td>KB or K</td><td>1,024 bytes (2<sup>10</sup>)</td></tr><tr><td>Megabyte</td><td>MB</td><td>1,024 KB, or 1,048,576 bytes (2<sup>20</sup>)</td></tr><tr><td>Gigabyte</td><td>GB</td><td>1,024 MB, or 1,073,741,824 bytes (2<sup>30</sup>)</td></tr><tr><td>Terabyte</td><td>TB</td><td>1,024 GB, or 1,099,511,627,776 bytes (2<sup>40</sup>)</td></tr></table>`;
+const RAMF=`<svg class="d" viewBox="0 0 560 190" role="img" aria-label="A program is copied from the hard disk or SSD into RAM, and the CPU uses it. ROM holds start-up instructions for the CPU.">${AR}
+${bo(10,30,150,60,["Hard disk","or SSD"])}${bo(205,30,150,60,[["RAM"],"temporary"])}${bo(400,30,150,60,[["CPU"],"executes"])}
+<path d="M160 60 H203" stroke="#f4b860" stroke-width="2" marker-end="url(#ar)"/>${tx(182,50,"copy","#8a9bb0",11)}<path d="M355 60 H398" stroke="#f4b860" stroke-width="2" marker-end="url(#ar)"/>
+${bo(400,130,150,50,[["ROM"],"permanent"])}<path d="M475 130 V92" stroke="#f4b860" stroke-width="2" marker-end="url(#ar)"/>${tx(10,150,"1. You run a program.","#8a9bb0",11,"start")}${tx(10,166,"2. The CPU copies it into RAM.","#8a9bb0",11,"start")}${tx(10,182,"3. The CPU uses it. ROM starts the computer.","#8a9bb0",11,"start")}</svg>`;
+const RAMT=`<table class="tb"><tr><th></th><th>RAM</th><th>ROM</th></tr><tr><td>Full name</td><td>random access memory</td><td>read-only memory</td></tr><tr><td>Type</td><td>volatile (temporary)</td><td>non-volatile (permanent)</td></tr><tr><td>When the computer is turned off</td><td>the information is lost</td><td>the information stays</td></tr><tr><td>What it holds</td><td>the programs and data in use now</td><td>the basic instructions for the CPU (BIOS)</td></tr></table>`;
+const MOBO=`<svg class="d" viewBox="0 0 560 200" role="img" aria-label="A motherboard: the CPU, the RAM and the expansion slots are connected by a bus">
+${rc(10,10,540,180,"#5ad1e6","#16212e")}${tx(20,28,"Motherboard","#f4b860",12,"start")}
+${bo(30,45,110,45,[["CPU"]])}${bo(30,125,110,45,[["RAM"]])}${bo(420,45,110,125,["Expansion","slots","+ cards"])}
+<path d="M280 40 V175" stroke="#f4b860" stroke-width="4"/><path d="M140 67 H280 M140 147 H280 M280 108 H420" stroke="#5ad1e6" stroke-width="2"/>${tx(292,36,"bus","#f4b860",12,"start")}${tx(292,54,"an electrical channel","#8a9bb0",10,"start")}</svg>`;
+/* ---------- builders ---------- */
+const say=(title,items)=>({k:"say",title,items});
+const sel=(title,opts,items,how)=>({k:"sel",title,opts,items,how});
+const gap=(title,items,bank,how)=>({k:"gap",title,items,bank,how});
+const open=(title,items,how)=>({k:"open",title,items,how});
+const raw=html=>({k:"raw",html});
+const INT=items=>({t:"Interview rapid-fire",m:5,s:["Speaking"],w:[say("20 seconds per answer, no preparation",items)]});
+const WRAP=(m,txt)=>({t:"Wrap-up and delayed error correction",m:m,s:["Speaking"],w:[say("Review the aim",[txt,"Teacher: read out two or three of Vadim’s sentences from today with small mistakes. He corrects them aloud."])]});
+const RP=["who / that","that / which","(that / which)"];
+const step=t=>`<p class="step">${t}</p>`;
+const chunk=(h,p)=>`<div class="chunk"><h5>${h}</h5><p>${p}</p></div>`;
+const cols=a=>`<div class="cols">${a.join("")}</div>`;
+const cap=t=>`<p class="cap">${t}</p>`;
+const HOW="Answer aloud in full sentences. Then click to check.";
+const L={
+1:{t:"Lesson 1: Technical specifications",aim:"read and say a technical specification, explain the main job of a processor, and describe and compare computers using modern specs.",s:[
+{t:"Warm-up: your ideal machine",m:5,s:["Speaking"],w:[say("Discuss",["What computer do you use at work? Do you know its specs (processor, RAM, storage)?","When you buy a laptop, which specs do you check first?","Which is more important for your job: a fast processor, a lot of RAM or a big SSD? Why?"])]},
+{t:"Read the advertisement and translate the specifications",m:10,s:["Reading","Speaking"],w:[
+raw("<h4>Advertisement</h4>"+AD),
+say("Translate",["Translate each line of the advertisement into Russian, aloud.","Which line would be most important for you? Which line is just marketing?"]),
+say("Read the numbers aloud",["3.4 GHz = three point four gigahertz · 16 GB = sixteen gigabytes · 1 TB = one terabyte · 14-inch = fourteen-inch","Say the specs of your own laptop in the same way."])]},
+{t:"Answer the questions",m:6,s:["Speaking","Vocabulary"],w:[open("In pairs, answer these questions. Look at the glossary if necessary",[["1. What is the main function of a computer’s processor?","It executes program instructions and coordinates the activities of the computer system."],["2. What unit of frequency is used to measure processor speed?","The hertz, usually the gigahertz (GHz)."],["3. What does RAM stand for?","Random access memory."]],"How to do it: answer aloud first. Then click to check.")]},
+{t:"Modern vocabulary: learn it, then use it",m:12,s:["Vocabulary","Speaking"],w:[
+raw("<p><b>Step 1.</b> Read the new words. Click 🔊 to hear the British pronunciation.</p>"+terms([["core","core","one processing unit inside a processor. A multi-core processor can do many tasks at the same time.","This laptop has a 12-core processor."],["GHz","GHz (gigahertz)","the unit of clock speed: how many billion cycles the processor runs per second.","The processor runs at 3.4 GHz."],["NPU","NPU (neural processing unit)","a processor for AI tasks.","An NPU runs AI features on your laptop."],["OLED display","OLED display","a screen with sharp colours and deep blacks.","I need an OLED display for design work."],["battery life","battery life","how many hours a laptop works without charging.","The battery life is about 15 hours."],["Wi-Fi 6","Wi-Fi 6","a modern wireless standard with faster, more stable connections.","The router supports Wi-Fi 6."]])),
+gap("Step 2. Choose the correct word",[["This laptop has a 12-",["core"]," processor, so it runs many tasks at once."],["The processor runs at 3.4 ",["GHz"],"."],["An ",["NPU"]," helps the laptop run AI features."],["A designer needs an ",["OLED display"]," with accurate colours."],["The ",["battery life"]," is 15 hours, so I can work all day without a charger."],["With ",["Wi-Fi 6"]," the connection is faster and more stable."]],["core","GHz","NPU","OLED display","battery life","Wi-Fi 6"],"How to do it: read each sentence. Click the word that fits. Each word is used once."),
+say("Step 3. Speak",["Describe your own laptop or phone with at least four of the new words and the words from Unit 2."])]},
+{t:"Freer speaking: choose a laptop",m:12,s:["Speaking"],w:[say("Role-play (3 minutes each)",["Shop assistant and customer. The customer is a developer who runs virtual machines. The assistant asks questions and recommends a spec (RAM, SSD, processor).","Explain to your manager why you need 32 GB of RAM instead of 16 GB.","Compare two laptops: one has 16 GB RAM and a 512 GB SSD, the other has 32 GB RAM and a 1 TB SSD. Which is better value, and why?"])]},
+INT(["Which specs are the most important for your work, and why?","What computer do you use at work, and what are its specs?","How would you explain the difference between RAM and storage to a manager?"]),
+WRAP(2,"Can you read a spec sheet aloud and explain the three most important specs? Say three sentences.")]},
+2:{t:"Lesson 2: What is inside a PC system?",aim:"explain the parts of a processor, memory and buses in your own words, and answer detailed questions about a technical text.",s:[
+{t:"Warm-up: what happens when you open a program?",m:5,s:["Speaking"],w:[say("Speak for one minute",["You double-click an app. What happens inside the computer? Use any words you know.","What is the difference between memory and storage?"])]},
+{t:"Reading part 1: The processor",m:10,s:["Reading","Speaking"],w:[
+raw(step("1. Read: what is the processor?")+chunk("The processor (CPU)","The nerve centre of a PC is the processor, also called the <b>CPU</b>, or <b>central processing unit</b>. This is built into a single <b>chip</b> which executes program instructions and coordinates the activities of the whole computer system. The chip is a small piece of silicon with a complex electrical circuit called an <b>integrated circuit</b>.")),
+raw(step("2. Read: the processor consists of three main parts")+cols([chunk("Control unit","The <b>control unit</b> reads the instructions in the user’s program, interprets each one and causes the circuits and the other components (the monitor, the disk drives and so on) to carry out the functions specified."),chunk("Arithmetic logic unit","The <b>arithmetic logic unit (ALU)</b> does mathematical calculations (+, −, etc.) and logical operations (AND, OR, NOT)."),chunk("Registers","The <b>registers</b> are high-speed units of memory used to store and control data. One of them (the program counter, or PC) keeps track of the next instruction in main memory. The other (the instruction register, or IR) holds the instruction that is being executed (see Fig. 1 below).")])),
+raw(step("3. Look: Fig. 1 shows the three parts from step 2")+FIG1+cap("Find the control unit, the ALU and the registers. In the registers, PC = program counter (the next instruction) and IR = instruction register (the current instruction).")),
+open("4. Answer questions 1 and 2",[["1. What are the main parts of the CPU?","The control unit, the arithmetic logic unit (ALU) and the registers."],["2. What does ALU stand for? What does it do?","Arithmetic logic unit. It does mathematical calculations and logical operations (AND, OR, NOT)."]],HOW)]},
+{t:"Reading part 2: Clock speed",m:5,s:["Reading"],w:[
+raw(step("1. Read")+chunk("System clock","The performance of a computer is partly determined by the speed of its processor. A <b>system clock</b> sends out signals at fixed intervals to measure and synchronise the flow of data.")+chunk("Clock speed","<b>Clock speed</b> is measured in <b>gigahertz (GHz)</b>. One GHz is one thousand million cycles per second, so a CPU running at 4 GHz can handle the most demanding applications.")),
+open("2. Answer questions 3 and 4",[["3. What is the function of the system clock?","It sends out signals at fixed intervals to measure and synchronise the flow of data."],["4. How much is one gigahertz?","One thousand million hertz (cycles per second)."]],HOW)]},
+{t:"Reading part 3: RAM and ROM",m:9,s:["Reading","Vocabulary"],w:[
+raw(step("1. Read: how does a program reach the processor?")+chunk("Loading a program","Programs and data must be loaded into the main memory before the processor can use them. When the user runs a program, the CPU looks for it on the hard disk and transfers a copy into the <b>RAM</b> chips.")+RAMF+cap("The picture shows this text: hard disk or SSD → RAM → CPU. ROM is the second type of memory (see step 2).")),
+raw(step("2. Read and compare: RAM and ROM")+cols([chunk("RAM: temporary","RAM (<b>random access memory</b>) is <b>volatile</b>: its information is lost when the computer is turned off. RAM can be expanded by adding extra chips, usually contained on small circuit boards called <b>dual in-line memory modules (DIMMs)</b>."),chunk("ROM: permanent","<b>ROM</b> (<b>read-only memory</b>) is <b>non-volatile</b> and contains the basic instructions for the CPU. The <b>BIOS</b> (basic input/output system) uses ROM to control communication with peripherals.")])),
+open("3. Answer questions 5, 6 and 7",[["5. What type of memory is temporary?","RAM (it is volatile)."],["6. What type of memory is permanent and includes instructions needed by the CPU?","ROM."],["7. How can RAM be increased?","By adding extra chips, usually on DIMMs."]],HOW)]},
+{t:"Reading part 4: Buses and cards",m:9,s:["Reading","Vocabulary"],w:[
+raw(step("1. Read")+chunk("Motherboard","The main circuit board inside your system is called the <b>motherboard</b>. It holds the processor, the memory chips, expansion slots and controllers for peripherals, connected by <b>buses</b>: electrical channels which allow devices inside the computer to communicate with each other.")+chunk("Buses","For example, the front side bus carries all the data that passes from the CPU to other devices. The size of a bus, called <b>bus width</b>, decides how much data can be transmitted at once. It can be compared to the number of lanes on a motorway: the larger the width, the more data can travel along the bus. A 64-bit bus can transmit 64 bits of data.")+chunk("Expansion slots","<b>Expansion slots</b> allow users to install <b>expansion cards</b>, adding features such as sound, memory and network capabilities.")),
+raw(step("2. Look: find the motherboard, the bus and the expansion slots")+MOBO),
+open("3. Answer questions 8, 9 and 10",[["8. What term is used to refer to the main printed circuit board?","The motherboard."],["9. What is a bus?","An electrical channel which allows devices inside the computer to communicate with each other."],["10. What is the benefit of having expansion slots?","They allow users to install expansion cards and add features such as sound, memory and network capabilities."]],HOW)]},
+{t:"What do the words in bold refer to?",m:5,s:["Reading","Vocabulary"],w:[sel("Look at these extracts from the text",["the processor","the chip","the instruction","the computer","the program","the devices"],[["1. “<b>This</b> is built into a single chip.”",0],["2. “… <b>which</b> executes program instructions and coordinates …”",1],["3. “… the instruction <b>that</b> is being executed.”",2],["4. “… the speed of <b>its</b> processor.”",3],["5. “… the CPU looks for <b>it</b> on the hard disk …”",4],["6. “… inside the computer to communicate with <b>each other</b>.”",5]],"How to do it: read the extract. Click what the bold word refers to.")]},
+{t:"Modern terms",m:8,s:["Vocabulary","Speaking"],w:[
+raw("<p>Click 🔊 to hear each word.</p>"+terms([["motherboard","motherboard","the main circuit board that connects all the parts.","The motherboard holds the CPU and the RAM."],["BIOS","BIOS","the basic software stored in ROM that starts the computer. Modern PCs also use UEFI.","The BIOS starts when you press the power button."],["DIMMs","DIMMs","small boards with RAM chips. Modern PCs use DDR5 RAM.","I added a second RAM module."],["expansion card","expansion card","a board you add to a slot to give new features, such as a graphics card.","A graphics card is an expansion card."]])),
+gap("Choose the correct word",[["The ",["motherboard"]," is the main circuit board."],["An ",["expansion card"]," adds features such as sound or graphics."],["The ",["BIOS"]," uses ROM to control communication with peripherals."]],["motherboard","expansion card","BIOS"],"How to do it: click the word that fits."),
+say("Speak",["Explain Fig. 1 in your own words: where does the program wait, what does the control unit do, what does the bus do?","What happens when you open a program (hard disk or SSD, then RAM, then CPU)? Explain it to a new colleague."])]},
+INT(["What does a processor do? Explain it simply.","What is the difference between RAM and ROM?","What happens inside a computer when you open an application?"]),
+WRAP(3,"Can you explain the parts of the CPU, RAM, ROM and the bus? Say them without looking at the text.")]},
+3:{t:"Lesson 3: Defining relative clauses and measuring memory",aim:"define people and things with who, which and that, and describe how memory is measured in bits, bytes and gigabytes.",s:[
+{t:"Warm-up: define it",m:5,s:["Speaking"],w:[say("Speak",["Explain what these are, in one sentence each, without saying the word: a router, a firewall, a developer, a backup.","Example: A router is a device which connects your computer to the Internet."])]},
+{t:"Language work: defining relative clauses",m:12,s:["Grammar"],w:[
+raw('<div class="ex"><h4>Help box: defining relative clauses</h4><ul><li>We can define people or things with a defining (restrictive) relative clause. We use <code>who</code> for a person. We can also use <code>that</code>.<br><i>A blogger is a person who/that keeps a web log (blog) or publishes an online diary.</i></li><li>We use <code>which</code> (or <code>that</code>) for a thing, not a person.<br><i>This is built into a single chip which/that executes program instructions.</i></li><li>We can leave out the relative pronoun when it is the object of the relative clause.<br><i>The main circuit board (which/that) you have inside your system is called the motherboard.</i></li></ul></div>'),
+gap("Complete the sentences with suitable relative pronouns",[["1. That’s the laptop ",["(that / which)"]," I’d like to buy."],["2. An NPU is a processor ",["that / which"]," runs AI tasks."],["3. A DevOps engineer is a person ",["who / that"]," builds and maintains deployment pipelines."],["4. A bus is an electronic pathway ",["that / which"]," carries signals between computer devices."],["5. Here’s the USB-C cable ",["(that / which)"]," you lent me."],["6. Last week I met someone ",["who / that"]," works for a cloud provider as a security engineer."]],RP,"How to do it: choose the pronoun. Choose the bracket option (that / which) when you can leave the pronoun out. Choose who / that for a person, and that / which for a thing."),
+gap("More practice",[["A sysadmin is a person ",["who / that"]," manages servers."],["This is the SSD ",["(that / which)"]," I bought last month."],["Git is a tool ",["that / which"]," tracks changes in code."],["The engineer ",["who / that"]," fixed the bug works remotely."],["Here is the laptop ",["(that / which)"]," the company gave me."]],RP,"How to do it: the same as before."),
+say("Speak",["Define five terms from your own job, using who, which or that.","Tell a colleague about a person, a tool and a thing you use every day: I work with a person who… / I use a tool that…"])]},
+{t:"How memory is measured: read the text",m:8,s:["Reading"],w:[
+raw('<div class="txt"><p><b>Bits and bytes</b></p><p>Computers do all their calculations using a code made of only two numbers, 0 and 1. This system is called <b>binary code</b>. The electronic circuits in a digital computer detect two states, ON (the current passes through) or OFF (the current does not pass through), and show these states as 1 or 0. Each 1 or 0 is a <b>binary digit</b>, or <b>bit</b>.</p><p>Bits are grouped into eight-digit codes that typically represent characters (letters, numbers and symbols). Eight bits together are called a <b>byte</b>. So each character on a keyboard has its own arrangement of eight bits.</p><p>Computers use a standard code for the binary representation of characters: the American Standard Code for Information Interchange, or <b>ASCII</b>, pronounced /ˈæski/. To avoid long calculations with single bytes, we use bigger units such as kilobytes, megabytes and gigabytes. We use these units to describe the RAM, the storage capacity of disks and the size of a program or document.</p><p><b>Note:</b> bit is pronounced /bɪt/ and byte is pronounced /baɪt/.</p></div>'+BYTE+UNITS+'<p class="note" style="margin-top:6px">Today many disk makers count 1 GB as 1,000 MB, so a “500 GB” drive can show a little less on your computer.</p>')]},
+{t:"Answer the questions",m:8,s:["Reading","Speaking"],w:[open("Read the text and answer these questions",[["1. How many digits does a binary system use?","Two: 0 and 1."],["2. What is a bit?","A binary digit: a 1 or a 0."],["3. What is a collection of eight bits called?","A byte."],["4. What does ASCII stand for?","American Standard Code for Information Interchange."],["5. What is the purpose of ASCII?","It is a standard code for the binary representation of characters."]],"How to do it: answer aloud. Then click to check.")]},
+{t:"Complete the descriptions with the correct unit of memory",m:8,s:["Vocabulary"],w:[
+raw('<p class="note">Click 🔊 to hear the units.</p>'+bank(["bit","byte","kilobyte","megabyte","gigabyte","terabyte"])),
+gap("Choose the unit",[["1. A ",["terabyte"]," is about one trillion bytes: more than enough for a huge library of text, or hundreds of HD films."],["2. A ",["megabyte"]," is about one million bytes: about as much text as a 300-page novel."],["3. A ",["kilobyte"]," is about one thousand bytes: equivalent to one sheet of A4 with text."],["4. A ",["gigabyte"]," is about one billion bytes: about as much text as 1,000 books."],["5. A ",["byte"]," can store a single character, such as the letter h or the number 7."]],["bit","byte","kilobyte","megabyte","gigabyte","terabyte"],"How to do it: read the description. Click the unit that fits.")]},
+{t:"Speaking: storage maths",m:8,s:["Speaking"],w:[say("Speak (use the table)",["A phone has 256 GB of storage. One 4K film is about 8 GB. How many films fit? Explain your calculation in English.","How many MB are there in 1 GB (1,024)? How many bytes are there in one KB?","How much storage does your team need for logs, backups and databases? Which unit do you use?"])]},
+{t:"Writing: spec request (suggested)",m:5,s:["Writing"],w:[say("Suggested (can be homework)",["Write a short message (4 to 5 sentences) to your manager asking for a laptop upgrade. Give two specs (RAM, SSD) and one reason. Use at least one relative clause with who, which or that."])]},
+INT(["Can you explain binary code in simple words?","How much storage does your company need, and how do you measure it?","Explain a technical term to me using who, which or that."]),
+WRAP(2,"Can you define two things with a relative clause and name three units of memory?")]},
+4:{t:"Lesson 4: A PC system and your ideal computer",aim:"complete and explain the diagram of a PC system, listen to check it, and describe and defend your ideal computer system in a job-interview style.",s:[
+{t:"Warm-up: recap",m:5,s:["Speaking"],w:[say("Speak",["Name five hardware parts and five software items. Which are inside the computer and which are peripherals?","What do you remember about CPU, RAM, ROM and bus?"])]},
+{t:"Listening 5C: the diagram of a PC system",m:20,s:["Listening","Vocabulary","Speaking"],w:[
+raw(step("1. Before you listen: look at the diagram. Look at Units 1, 2 and 3 to help you.")+PCS+'<p class="cap">Word bank (click a word to hear it):</p>'+bank(["software","hardware","CPU","peripherals","RAM","input devices","storage devices","mouse","monitor","hard drive","SSD"])),
+Object.assign(gap("2. Write your answers to (1) to (10)",[["(1) ",["software"]],["(2) ",["hardware"]],["(3) ",["CPU","processor"]],["(4) ",["peripherals"]],["(5) ",["RAM"]],["(6) ",["input devices"]],["(7) ",["storage devices"]],["(8) ",["mouse"]],["(9) ",["monitor"]],["(10) ",["hard drive","SSD","hard disk"]]],null,"Type one answer for each number. Do NOT press Run check yet."),{cls:"nums"}),
+raw(step("3. Listen to a teacher explaining the diagram to her class and check your answers (1) to (10) above.")+'<p class="note">Play the audio for this listening. (No audio is attached in this file.) Change any answer if you need to. After listening, press Run check under step 2.</p>'),
+say("4. After listening",["Explain the diagram in your own words: A PC system consists of… Peripherals are divided into…"])]},
+{t:"Your ideal computer system: make notes",m:8,s:["Speaking","Vocabulary"],w:[raw("<p>Make notes about the features of the computer that you would most like to have. Click 🔊 to hear the words.</p>"+bank(["CPU","speed","ports","SSD","wireless connectivity","RAM","monitor","software","GPU","battery life"])),say("Think about these features",["Original list: CPU, speed, optical disc drives, wireless connectivity, minimum/maximum RAM, monitor, ports and card memory slots, hard disk, software.","Modern extras: SSD instead of hard disk, GPU, battery life, webcam and microphone, Wi-Fi 6, Thunderbolt or USB-C ports."])]},
+{t:"Describe your ideal computer system. Give reasons",m:12,s:["Speaking"],w:[raw('<div class="ex"><h4>Useful language</h4><ul><li>It’s got …</li><li>It’s very fast. It runs at …</li><li>The standard RAM memory is … and it’s expandable …</li><li>The SSD can hold …</li><li>I need a large, flat OLED screen because …</li><li>As for the Internet, …</li></ul></div>'),say("In pairs (3 minutes each)",["Describe your ideal computer system. Give reasons for your choices.","Your partner asks two questions: Why do you need…? What about the budget?"])]},
+{t:"Writing: recommendation email (suggested)",m:5,s:["Writing"],w:[say("Suggested (can be homework)",["Your company needs new laptops for developers. Write an email to your manager (8 to 10 sentences). Describe the specs you recommend and give reasons. Use at least two relative clauses."])]},
+{t:"Mock job interview",m:12,s:["Speaking"],w:[say("Teacher is the interviewer. 30 to 40 seconds per answer",["Tell me about yourself and your role.","Explain the main parts of a computer to a non-technical colleague.","What is the difference between RAM and storage?","Explain what a processor does and why clock speed matters.","What specs do you need on a developer’s computer, and why?","How much storage do you need on your computer, and how do you measure it?","Tell me about a computer problem you solved. What did you do?","Describe your ideal computer system.","Do you have any questions for us?"])]},
+WRAP(3,"Can you explain a PC system and describe your ideal computer? What was the hardest interview question?")]}
+};
+/* ---------- engine ---------- */
+const app=document.getElementById("app");
+const choice=(opts,vals,ans)=>`<span class="ch" data-a="${ans}">${opts.map((o,j)=>`<button type="button" class="cb" data-o="${vals[j]}">${o}</button>`).join("")}</span>`;
+function wid(w){
+ if(w.k==="raw")return `<div class="w">${w.html}</div>`;
+ let h=`<div class="w ${w.cls||""}"><h4>${w.title}</h4>`+(w.how?`<p class="note">${w.how}</p>`:"");
+ const btn=`<button class="b" data-do="chk">Run check</button><button class="b" data-do="key">Reveal answers</button> <span class="sc"></span>`;
+ if(w.k==="say")h+="<ul>"+w.items.map(i=>`<li>${i}</li>`).join("")+"</ul>";
+ if(w.k==="sel")h+=w.items.map(i=>`<div class="r"><span>${i[2]?spb(i[2]):""}${i[0]}</span>${choice(w.opts,w.opts.map((_,j)=>j),i[1])}</div>`).join("")+btn;
+ if(w.k==="gap")h+=w.items.map(i=>`<div class="r"><span>${i[0]}${w.bank?choice(w.bank,w.bank,i[1].join("|")):`<input class="g" data-a="${i[1].join("|")}" aria-label="gap" autocomplete="off">`} ${i[2]||""}</span></div>`).join("")+btn;
+ if(w.k==="open")h+=w.items.map(i=>`<div class="r"><span>${i[0]}<div class="ans">${i[1]}</div></span><button class="b sm" data-do="rev">Show answer</button></div>`).join("");
+ return h+"</div>";
+}
+function render(n){
+ const d=L[n];
+ app.innerHTML=`<h2>// ${d.t}</h2><div class="aim"><b>Aim:</b> By the end of the lesson you can ${d.aim}</div>`+d.s.map((s,i)=>`<details class="stage" ${i===0?"open":""}><summary><span>${s.s.map(x=>`<span class="sk">${x}</span>`).join("")}${s.t}</span><span class="min">${s.m} min</span></summary><div class="in">${s.w.map(wid).join("")}</div></details>`).join("");
+}
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+app.addEventListener("click",e=>{
+ const s=e.target.closest("[data-s]");if(s){spk(s.dataset.s);return}
+ const c=e.target.closest(".cb");
+ if(c){const p=c.parentNode;p.dataset.v=c.dataset.o;p.querySelectorAll(".cb").forEach(x=>x.classList.toggle("on",x===c));p.classList.remove("ok","no");return}
+ const b=e.target.closest("button[data-do]");if(!b)return;
+ const a=b.dataset.do;
+ if(a==="rev"){b.closest(".r").classList.toggle("open");return}
+ const w=b.closest(".w"),f=[...w.querySelectorAll(".ch,input.g")];
+ let ok=0;
+ f.forEach(x=>{
+  const ans=x.dataset.a.split("|"),isC=x.classList.contains("ch");
+  if(a==="key"){if(isC){x.dataset.v=ans[0];x.querySelectorAll(".cb").forEach(y=>y.classList.toggle("on",y.dataset.o===ans[0]))}else x.value=ans[0]}
+  const v=isC?(x.dataset.v||""):x.value;
+  const right=ans.map(norm).includes(norm(v));
+  if(a==="key"||v!==""){x.classList.toggle("ok",right);x.classList.toggle("no",!right)}
+  if(right)ok++;
+ });
+ w.querySelector(".sc").textContent=ok+" / "+f.length;
+});
+const tabs=document.querySelectorAll(".tab");
+function go(n){tabs.forEach(x=>x.setAttribute("aria-selected",x.dataset.l===n));render(n)}
+tabs.forEach(t=>t.addEventListener("click",()=>{location.hash=t.dataset.l;go(t.dataset.l);window.scrollTo(0,0)}));
+const h0=["1","2","3","4"].includes(location.hash.slice(1))?location.hash.slice(1):"1";
+go(h0);
+</script>
+</body>
+</html>
