@@ -29,6 +29,13 @@ textarea.wr{width:100%;font:inherit;color:var(--ink);background:var(--bg);border
 button.b{font:.85rem var(--mono);border:1px solid var(--acc);color:var(--acc);background:transparent;padding:5px 12px;border-radius:6px;cursor:pointer;margin:10px 8px 0 0}
 button.b:hover{background:var(--acc);color:var(--bg)}
 .sc{color:var(--mut);font:.85rem var(--mono)}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle;margin:2px 4px}
+.ch.long{display:flex;flex-direction:column;align-items:stretch;margin:6px 0}
+.chip{font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:3px 12px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--acc)}
+.chip.on{border-color:var(--acc);background:#12333c;color:var(--acc)}
+.ch.ok .chip.on{border-color:var(--ok);background:#16301f;color:var(--ok)}
+.ch.no .chip.on{border-color:var(--no);background:#3a1b1d;color:var(--no)}
 :focus-visible{outline:2px solid var(--amb);outline-offset:2px}
 </style>
 </head>
@@ -86,11 +93,11 @@ const S=[
  ["I use programs "," need a lot of RAM.",["which","that"],"",["who","which","what","whose"]]]},
 {t:"D. Sentence structure: choose the correct sentence",tip:"Every English sentence needs a subject and a verb. Keep the order: subject, verb, then the rest.",
  i:[
- ["",".",["All iPhones have a problem when the temperature is very low outside."],"",["All iPhones have a problem when very low temperature outside.","All iPhones have a problem when is very low temperature outside.","All iPhones have a problem when the temperature is very low outside."]],
- ["",".",["The battery loses its capacity very fast."],"",["The battery loses their capacity very fast.","The battery is lose its capacity very fast.","The battery loses its capacity very fast."]],
- ["",".",["A fast processor and a lot of RAM are more important in my job."],"",["In my job is more important a fast processor and a lot of RAM.","A fast processor and a lot of RAM are more important in my job.","In my job more important fast processor and a lot of RAM."]],
- ["",".",["Laptops can be used during meetings."],"",["Laptops can be used on the meetings.","Laptops can use during meetings.","Laptops can be used during meetings."]],
- ["",".",["Employees can work from home when they feel unwell."],"",["Employees can work from home when feel unwell.","Employees can work from home when they feel unwell.","Employees can work from home when sick they."]]]},
+ ["","",["All iPhones have a problem when the temperature is very low outside."],"",["All iPhones have a problem when very low temperature outside.","All iPhones have a problem when is very low temperature outside.","All iPhones have a problem when the temperature is very low outside."]],
+ ["","",["The battery loses its capacity very fast."],"",["The battery loses their capacity very fast.","The battery is lose its capacity very fast.","The battery loses its capacity very fast."]],
+ ["","",["A fast processor and a lot of RAM are more important in my job."],"",["In my job is more important a fast processor and a lot of RAM.","A fast processor and a lot of RAM are more important in my job.","In my job more important fast processor and a lot of RAM."]],
+ ["","",["Laptops can be used during meetings."],"",["Laptops can be used on the meetings.","Laptops can use during meetings.","Laptops can be used during meetings."]],
+ ["","",["Employees can work from home when they feel unwell."],"",["Employees can work from home when feel unwell.","Employees can work from home when they feel unwell.","Employees can work from home when sick they."]]]},
 {t:"E. Small words",tip:"Choose from the menu or type one word. Think about fixed expressions.",
  i:[
  ["At "," I use a MacBook with an M1 processor.",["work"],""],
@@ -105,6 +112,20 @@ const S=[
 ];
 let n=0;
 document.getElementById("app").innerHTML=S.map(s=>`<h2>// ${s.t}</h2><div class="w"><p class="tip">${s.tip}</p>`+s.i.map(i=>{n++;return `<div class="r"><span class="n">${n}</span>${i[0]}${i[4]?`<select class="g" data-a="${i[2].join("|")}" aria-label="gap ${n}"><option value="">?</option>${i[4].map(o=>`<option value="${o}">${o}</option>`).join("")}</select>`:`<input class="g" data-a="${i[2].join("|")}" aria-label="gap ${n}" autocomplete="off">`} ${i[1]} <span class="hint">${i[3]}</span></div>`}).join("")+`<button class="b" data-do="chk">Run check</button><button class="b" data-do="key">Reveal answers</button> <span class="sc"></span></div>`).join("");
+function enh(root){
+ root.querySelectorAll("select").forEach(s=>{
+  if(s.dataset.enh)return;s.dataset.enh="1";
+  const box=document.createElement("span");box.className="ch";
+  const opts=[...s.options].filter(o=>o.value!=="");
+  if(opts.some(o=>o.text.length>28))box.classList.add("long");
+  const bs=[];
+  const sync=()=>{bs.forEach(([b,o])=>{const on=s.value===o.value;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});box.classList.toggle("ok",s.classList.contains("ok"));box.classList.toggle("no",s.classList.contains("no"))};
+  opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o.text;b.addEventListener("click",()=>{s.value=s.value===o.value?"":o.value;s.dispatchEvent(new Event("change",{bubbles:true}));sync()});box.appendChild(b);bs.push([b,o])});
+  new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:["class"]});
+  s.style.display="none";s.after(box);sync();
+ });
+}
+enh(document.getElementById("app"));
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
 const TO="uulia@hotmail.com",EP="https://formsubmit.co/ajax/"+TO;
 const $=id=>document.getElementById(id);
