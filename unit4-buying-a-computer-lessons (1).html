@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4: Buying a computer</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1621;--card:#16212e;--ink:#dbe4ee;--mut:#8a9bb0;--acc:#5ad1e6;--amb:#f4b860;--line:#26364a;--ok:#7bd88f;--no:#ff7b72;--mono:"JetBrains Mono","SF Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:880px;margin:auto;padding:30px 20px 0}
+h1,h2,h4{font-family:var(--mono);font-weight:600}
+h1{font-size:1.7rem;margin:0 0 18px}
+h1:before{content:"> ";color:var(--acc)}
+h2{font-size:1.15rem;color:var(--amb);margin:22px 0 4px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:.95rem var(--mono);color:var(--mut);background:transparent;border:1px solid transparent;border-bottom:0;padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card);color:var(--acc);border-color:var(--line);box-shadow:inset 0 2px 0 var(--acc)}
+main{max-width:880px;margin:auto;padding:0 20px 60px}
+.aim{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:8px;padding:10px 16px;margin:12px 0}
+.aim b{font-family:var(--mono);color:var(--amb)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.stage>summary{padding:13px 16px;cursor:pointer;font-weight:600;display:flex;gap:10px;justify-content:space-between;list-style:none;flex-wrap:wrap}
+.stage>summary::-webkit-details-marker{display:none}
+.stage>summary:before{content:"▸";color:var(--acc);margin-right:8px}
+.stage[open]>summary:before{content:"▾"}
+.stage>summary span:nth-child(1){flex:1 1 260px}
+.min{font:.85rem var(--mono);color:var(--mut)}
+.sk{font:.8rem var(--mono);color:var(--bg);background:var(--acc);border-radius:10px;padding:0 9px;margin-right:6px}
+.in{padding:0 16px 16px}
+.w{border-top:1px dashed var(--line);padding:12px 0}
+.w h4{margin:0 0 6px;font-size:.95rem;color:var(--acc)}
+.w ul{margin:0;padding-left:20px}
+.w li{margin:3px 0}
+.r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;flex-wrap:wrap}
+.r>span{flex:1 1 280px}
+input.g{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%;width:10em}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;padding:3px;border:1px solid transparent;border-radius:8px}
+.cb{font:.85rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+.cb:hover{border-color:var(--acc)}
+.cb.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.ok{border-color:var(--ok)!important;background:#16301f!important}
+.no{border-color:var(--no)!important;background:#3a1b1d!important}
+button.b{font:.85rem var(--mono);border:1px solid var(--acc);color:var(--acc);background:transparent;padding:5px 12px;border-radius:6px;cursor:pointer;margin:8px 8px 0 0}
+button.b:hover{background:var(--acc);color:var(--bg)}
+button.sm{margin:0 6px 0 0;padding:2px 8px}
+.ans{display:none;color:var(--ok);font-size:.93rem;margin-top:3px}
+.open .ans{display:block}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.bank b{font:.85rem var(--mono);color:var(--amb);border:1px solid var(--amb);border-radius:14px;padding:2px 10px;font-weight:400;cursor:pointer}
+.bank b:hover{background:var(--amb);color:var(--bg)}
+.ex code{color:var(--amb);font-family:var(--mono)}
+.vt{padding:4px 0}
+.vt b{color:var(--amb)}
+.sc,.note{color:var(--mut);font:.85rem var(--mono)}
+.note{margin:0 0 8px}
+.txt{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.pics figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0a111a}
+.pics figcaption{font:.85rem var(--mono);color:var(--acc);padding:4px 10px}
+svg.d{display:block;width:100%;height:auto;background:#0a111a;border:1px solid var(--line);border-radius:8px}
+.pics svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.ad{background:#0a111a;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:8px 16px;max-width:460px}
+.ad h4{font-size:1.05rem;color:var(--amb)}
+.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem}
+.tb th,.tb td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.tb th{color:var(--amb);font-family:var(--mono);font-weight:600}
+.qbox{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:8px;padding:14px 16px;font-size:1.05rem;min-height:72px;margin:6px 0}.pkw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Unit 4: Buying a computer</h1>
+<p style="margin:-8px 0 14px"><a href="index.html" style="color:var(--acc);font:.9rem var(--mono)">&lt; back to contents</a></p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-l="1">lesson_01</button>
+<button class="tab" role="tab" data-l="2">lesson_02</button>
+<button class="tab" role="tab" data-l="3">lesson_03</button>
+<button class="tab" role="tab" data-l="4">lesson_04</button>
+</div>
+</header>
+<main id="app"></main>
+<script>
+/* ---------- pronunciation (British English voice of the browser) ---------- */
+const SP={CPU:"C P U",SSD:"S S D",GPU:"G P U",PDA:"P D A",USB:"U S B","USB port":"U S B port","USB ports":"U S B ports","USB-C":"U S B C",RAM:"ram","DVD drive":"D V D drive",PC:"P C","desktop PC":"desktop P C","tablet PC":"tablet P C"};
+let voices=[];
+if("speechSynthesis" in window){const lv=()=>{voices=speechSynthesis.getVoices()};lv();speechSynthesis.onvoiceschanged=lv}
+function spk(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(SP[t]||t);u.lang="en-GB";const v=voices.find(x=>/^en[-_]GB$/i.test(x.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}
+const spb=t=>`<button type="button" class="b sm" data-s="${t}" aria-label="Listen: ${t}">🔊</button>`;
+const bank=a=>`<div class="bank">${a.map(x=>`<b data-s="${x}" role="button" tabindex="0" title="Click to hear it">🔊 ${x}</b>`).join("")}</div>`;
+const terms=a=>`<div class="ex">${a.map(t=>`<div class="vt">${spb(t[0])}<b>${t[1]||t[0]}</b>: ${t[2]} <i>Example: ${t[3]}</i></div>`).join("")}</div>`;
+/* ---------- pictures ---------- */
+Object.assign(SP,{NPU:"N P U",ALU:"A L U",ROM:"rom",DIMMs:"dims",GHz:"gigahertz",byte:"bite",iMac:"eye-mac",MacBook:"Mac-book","Wi-Fi 6E":"Wi-Fi six E"});
+const tx=(x,y,t,c,s,a)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" font-size="${s||12}" fill="${c||"#dbe4ee"}">${t}</text>`;
+const card=(n,sp,price)=>`<div class="ad" style="margin:6px 0"><h4>${n}</h4><ul>${sp.map(x=>`<li>${x}</li>`).join("")}</ul><p style="margin:4px 0"><b style="color:var(--amb)">${price}</b></p></div>`;
+const FICT='<p class="note">These products are fictional, made for practice.</p>';
+const P_AERO=card("Aero 15 laptop",["12-core processor at up to 4.7 GHz","16 GB RAM, expandable to 32 GB","1 TB SSD","15.6-inch OLED display","Wi-Fi 6E and Bluetooth 5.3","Backlit keyboard and fingerprint reader","Battery life: up to 14 hours","Windows 11 Home"],"£1,099");
+const P_ATLAS=card("Atlas desktop PC",["16-core processor at 4.2 GHz","32 GB DDR5 RAM, expandable to 128 GB","2 TB NVMe SSD","Dedicated graphics card with 12 GB video memory","27-inch 4K monitor included","Wi-Fi 6E, six USB ports and USB-C","Windows 11 Home"],"£1,349");
+const P_POCKET=card("Pocket X smartphone",["8-core processor with built-in NPU","8 GB RAM","256 GB storage (not expandable)","6.7-inch OLED touch screen","5G, Wi-Fi 6 and Bluetooth","Triple camera","Lithium-ion battery with fast charging"],"£680");
+const P_TITAN=card("Titan workstation",["Two 24-core processors at 3.2 GHz","128 GB RAM; 512 GB maximum","4 TB NVMe SSD plus a 16 TB hard drive","Professional graphics card with 24 GB video memory","Two 32-inch 4K monitors","Supports several graphics formats","Handles your toughest technical, scientific and business-critical applications","Runs Linux and Windows 11 Pro"],"£3,799");
+const P_FLIP=card("Flip 13 convertible laptop",["8-core processor at up to 4.4 GHz","16 GB RAM","512 GB SSD","13.3-inch touch screen with stylus pen","Wi-Fi 6E and Bluetooth","Thin and lightweight (1.3 kg)","Battery life: up to 16 hours","Windows 11 Home"],"£1,249");
+const P_VISION=card("Vision 17 laptop",["12-core processor at up to 4.9 GHz","32 GB RAM","1 TB SSD","17.3-inch QHD display","Dedicated graphics card","Three USB ports, USB-C and HDMI","Built-in HD webcam","Windows 11 Pro"],"£1,599");
+const P_FORGE=card("Forge desktop PC",["10-core processor at 4.0 GHz","16 GB DDR5 RAM","1 TB SSD","24-inch Full HD monitor","Graphics card with 8 GB video memory","Wi-Fi 6, Bluetooth and USB-C","Optional extras: more RAM, a second SSD and a 4K monitor"],"From £899");
+const TREE=`<svg class="d" viewBox="0 0 560 270" role="img" aria-label="A word tree: the Computer has three branches: CPU, Main memory and Peripherals">
+<path d="M270 250 V150" stroke="#f4b860" stroke-width="12" stroke-linecap="round"/><path d="M270 170 C200 150 140 110 90 70 M270 150 V70 M270 170 C340 150 410 110 470 70" stroke="#f4b860" stroke-width="7" fill="none" stroke-linecap="round"/>
+<rect x="30" y="35" width="110" height="34" rx="17" fill="#16212e" stroke="#5ad1e6"/>${tx(85,57,"CPU","#5ad1e6",14)}
+<rect x="215" y="30" width="110" height="34" rx="17" fill="#16212e" stroke="#5ad1e6"/>${tx(270,52,"Main memory","#5ad1e6",13)}
+<rect x="415" y="35" width="115" height="34" rx="17" fill="#16212e" stroke="#5ad1e6"/>${tx(472,57,"Peripherals","#5ad1e6",14)}
+<rect x="30" y="85" width="110" height="26" rx="13" fill="#16301f" stroke="#7bd88f"/>${tx(85,103,"processor","#7bd88f",12)}
+<rect x="205" y="215" width="130" height="30" rx="6" fill="#16212e" stroke="#f4b860"/>${tx(270,236,"Computer","#f4b860",14)}</svg>`;
+/* ---------- builders ---------- */
+const say=(title,items,how)=>({k:"say",title,items,how});
+const sel=(title,opts,items,how)=>({k:"sel",title,opts,items,how});
+const gap=(title,items,bank,how)=>({k:"gap",title,items,bank,how});
+const open=(title,items,how)=>({k:"open",title,items,how});
+const raw=html=>({k:"raw",html});
+const cards=(title,items,sec,how)=>({k:"cards",title,items,sec,how});
+const pick=(title,items,max,how)=>({k:"pick",title,items,max,how});
+const KEY="Teacher: check with the audio";
+const AUD='<p class="note">Play the audio for this listening. (No audio is attached in this file.)</p>';
+const INT=(items)=>({t:"Interview rapid-fire",m:5,s:["Speaking"],w:[cards("Draw a card and answer in 40 seconds",items,40,"How to run it: Vadim presses Next card and answers. Start the timer. Teacher asks ONE follow-up (Why? Can you give an example? What if the budget were half?). Then Vadim draws the next card. Do at least four cards.")]});
+const WRAP=(m,txt)=>({t:"Wrap-up and delayed error correction",m:m,s:["Speaking"],w:[say("Review the aim",[txt,"Teacher: read out two or three of Vadim’s sentences from today with small mistakes. He corrects them aloud."])]});
+const FN=["Greeting","Giving specs","Describing","Comparing","Looking for","Asking for specs","Asking the price"];
+const L={
+1:{t:"Lesson 1: In a computer shop",aim:"decide what you want to buy and defend your choice, understand the specs of two computers in a listening, and complete a shop conversation.",s:[
+{t:"1A Warm-up: pick five, then give two up",m:7,s:["Speaking","Vocabulary"],w:[
+raw("<p><b>Imagine you are in a computer shop. Choose five things that would improve your digital life. In pairs, compare your choices.</b></p>"),
+pick("Tap exactly five things",["a faster processor","more RAM","a bigger SSD","a second monitor","a better webcam","a noise-cancelling headset","a docking station","a mechanical keyboard","a faster router","a longer battery life","a backup service","a standing desk"],5,"How to run it: 1) Vadim taps five items (1 minute). 2) He explains his five in 90 seconds. 3) Teacher says: the budget is cut, give up two. He defends the three he keeps. 4) Teacher challenges one item: Why not X instead?")]},
+{t:"1B Three basic features: dilemma cards",m:7,s:["Speaking"],w:[
+raw("<p><b>You want to buy a computer. Think of three basic features that will make a big difference to your choice. In pairs, compare your choices.</b></p>"),
+cards("Draw a card: the buyer changes every time",["You are buying a computer for a video editor.","You are buying a computer for your grandmother, who only reads email and makes video calls.","You are buying a computer for a student who programs and also plays games.","You are buying a computer for a developer who travels every week.","You are buying a computer for a hospital reception desk.","You are buying a computer for a primary school classroom."],40,"How to run it: Vadim draws a card, names three features and explains why each makes a big difference (40 seconds). Teacher asks: Which feature could you drop? Then swap: teacher answers a card and Vadim challenges.")]},
+{t:"Modern shop vocabulary: learn it, then use it",m:8,s:["Vocabulary"],w:[
+raw("<p><b>Step 1.</b> Read the new words. Click 🔊 to hear the British pronunciation.</p>"+terms([["warranty","warranty","a promise that the shop will repair the product for free for a time.","The laptop has a two-year warranty."],["in stock","in stock","available in the shop now.","Is this model in stock?"],["discount","discount","a lower price.","They give a 10% discount for students."],["upgrade","upgrade","to make a computer better, for example with more RAM.","I want to upgrade my RAM."],["delivery","delivery","bringing the product to your home.","Delivery takes two days."],["trade-in","trade-in","giving your old device to the shop to pay less for a new one.","I can offer you a trade-in for your old laptop."]])),
+gap("Step 2. Choose the correct word",[["The laptop has a two-year ",["warranty"],", so the shop repairs it for free."],["Is the black model ",["in stock"]," or do I need to order it?"],["Students get a 10% ",["discount"]," on all laptops."],["You can ",["upgrade"]," the RAM from 16 GB to 32 GB."],["Free ",["delivery"]," takes two days."],["With a ",["trade-in"]," you give your old phone and pay less for a new one."]],["warranty","in stock","discount","upgrade","delivery","trade-in"],"How to do it: read each sentence. Click the word that fits. Each word is used once."),
+say("Step 3. Speak",["Tell your partner about the last time you bought a computer or a phone. Use at least three of the new words."])]},
+{t:"Listening 1C",m:5,s:["Listening"],w:[raw(AUD+"<h4>Listen to two people making enquiries in a computer shop. Do they buy anything?</h4>"),open("Check",[["Do they buy anything?",KEY]],"How to do it: listen. Say your answer. Click to see the note.")]},
+{t:"Listening 1D",m:8,s:["Listening"],w:[raw(AUD+'<h4>Listen again and complete the product descriptions.</h4><h4>iMac</h4><table class="tb"><tr><td>Processor speed</td><td>2.33GHz</td></tr><tr><td>RAM</td><td>__________</td></tr><tr><td>Hard drive capacity</td><td>__________</td></tr><tr><td>DVD drive included?</td><td>Yes</td></tr><tr><td>Operating system</td><td>__________</td></tr><tr><td>Includes internet software</td><td></td></tr><tr><td>Price</td><td>__________</td></tr></table><h4>MacBook</h4><table class="tb"><tr><td>Processor speed</td><td>__________</td></tr><tr><td>RAM</td><td>__________</td></tr><tr><td>Hard drive capacity</td><td>__________</td></tr><tr><td>DVD drive included?</td><td>__________</td></tr><tr><td>Operating system</td><td>__________</td></tr><tr><td>Includes internet software</td><td></td></tr><tr><td>Price</td><td>£1,029</td></tr></table><p class="note">Teacher: check with the audio.</p>')]},
+{t:"Listening 1E",m:8,s:["Listening"],w:[raw(AUD+'<h4>Listen again and complete the extract from the conversation.</h4><div class="txt"><p><b>Assistant:</b> Do you need any (1) __________ ?</p><p><b>Paul:</b> Um, yes, we’re looking for a Mac computer. Have you got any fairly basic ones?</p><p><b>Assistant:</b> Yes, sure. If you’d like to come over here.</p><p><b>Paul:</b> What different (2) __________ are there?</p><p><b>Assistant:</b> At the moment we’ve got these two models: the iMac, which is a desktop computer with an Intel Core 2 Duo processor (3) __________ at 2.33 gigahertz, and the portable MacBook, which has a processor (4) __________ at 2.0 gigahertz. Core Duo technology actually means two cores, or processors, built into a single chip, offering up to twice the speed of a traditional chip.</p><p><b>Sue:</b> So they’re both very (5) __________ , then. And which one has more memory? I mean, which has more RAM?</p><p><b>Assistant:</b> Well, the iMac has two gigabytes of RAM, which can be (6) __________ up to three gigabytes, and the MacBook has one gigabyte, expandable to two gigabytes. It all depends on your needs. The iMac is (7) __________ for home users and small offices. The MacBook is more (8) __________ if you travel a lot.</p></div><p class="note">Teacher: check with the audio.</p>')]},
+{t:"Spec battle: comparison challenge",m:8,s:["Speaking","Grammar"],w:[cards("Draw a card and answer in 40 seconds",["Compare the iMac and the MacBook from the listening. Use at least three comparatives.","The customer says: I only want the cheapest. Explain why the cheapest laptop can be the most expensive choice.","Two laptops have the same processor, but one costs twice as much. Give four possible reasons.","Today an SSD replaces the hard drive. How does this change the comparison between the iMac and the MacBook?","Which would you give to a journalist who travels every week, the iMac or the MacBook? Defend your choice against my objections."],40,"How to run it: Vadim draws a card and speaks for 40 seconds. Teacher counts correct comparatives (more…than, less…than, as…as) on paper. After each card, give feedback on one comparative that was missing or wrong.")]},
+INT(["You bought a laptop two weeks ago and the battery dies after three hours. Explain the problem to the shop and say what you expect them to do.","Your manager gives you £2,000 for a new developer laptop. Which three specs do you prioritise, and which one do you sacrifice?","Explain why two laptops with the same processor can have very different prices.","A colleague says: RAM is more important than the processor. Do you agree? Defend your answer with an example.","Describe a purchase decision at work that you later regretted. What would you do differently now?","How do you decide whether a review or a spec sheet is trustworthy?"]),
+WRAP(3,"Can you say what you want to buy, defend it, and ask for three technical specs in English? Say three sentences.")]},
+2:{t:"Lesson 2: Language functions in a computer shop",aim:"use the right language to greet and help a customer, give and ask for specs, compare computers and ask about the price, and correct mistakes in spec sentences.",s:[
+{t:"Warm-up: describe it without saying it",m:6,s:["Speaking","Vocabulary"],w:[cards("Draw a card: describe the word without saying it",["SSD","webcam","router","docking station","warranty","trade-in","stylus","touch screen","upgrade","battery life","discount","graphics card"],45,"How to run it: Vadim draws a word and describes it in English. He may not say the word, translate it or spell it. Teacher guesses. One point per correct guess in 45 seconds. Then swap roles. The student with more points after five cards wins.")]},
+{t:"Help box: language functions",m:8,s:["Grammar","Vocabulary"],w:[raw('<div class="ex"><h4>Useful to a sales assistant</h4><ul><li><b>Greeting and offering help:</b> <i>Good morning. Do you need any help?</i></li><li><b>Giving technical specifications:</b> <i>The laptop has a processor running at 4.5 GHz. The desktop has 32 GB of RAM. They feature a camera built into the display.</i></li><li><b>Describing:</b> <i>Both computers are very fast and reliable.</i></li><li><b>Comparing:</b> <i>The laptop is more practical if you travel a lot. Tablets are cheaper than laptops, but laptops are more powerful.</i></li></ul><h4>Useful to a customer</h4><ul><li><b>Explaining what you are looking for:</b> <i>We’re looking for a personal computer. Have you got any fairly basic ones?</i></li><li><b>Asking for technical specs:</b> <i>What’s the storage capacity of the SSD? Do they have a DVD drive? Does it have a USB-C port?</i></li><li><b>Asking the price:</b> <i>How much do they cost? How much is it?</i></li></ul></div>'),say("Read, cover, recall",["1. Read each example aloud twice.","2. Cover the box with your hand.","3. Say the function names (for example, Comparing) and Vadim gives an example sentence from memory."],"How to run it: teacher says a function name, Vadim says an example with a different product from the original.")]},
+{t:"Correct one mistake in each sentence",m:10,s:["Grammar"],w:[open("Find the mistake, correct it, and say which function is expressed",[["1. The Atlas X is a power, expandable computer that offers high-end graphics at a low price.","powerful (not power). Function: describing."],["2. A laptop is likely to be more expensive than the equivalent desktop, but a laptop is less practical if you travel a lot.","more practical (not less practical). Function: comparing."],["3. Where’s the storage capacity of the SSD?","What’s the storage capacity… (not Where). Function: asking for technical specs."],["4. I’m looking a desktop PC that has good graphics for games.","looking for a desktop PC. Function: explaining what you are looking for."],["5. Do you need the help?","Do you need any help? Function: greeting and offering help."],["6. And how many does the tablet cost?","how much does the tablet cost? Function: asking the price."],["7. This workstation is a 12-core processor, 64 GB of RAM and 2 TB of storage.","has a 12-core processor (not is). Function: giving technical specs."]],"How to do it: find the mistake first. Say the correct sentence aloud. Then click to check.")]},
+{t:"Which function is it?",m:6,s:["Vocabulary","Grammar"],w:[sel("Match each sentence with its function",FN,[["1. “Good morning. Do you need any help?”",0],["2. “The laptop has a processor running at 4.5 GHz.”",1],["3. “Both laptops are very fast and reliable.”",2],["4. “The tablet is cheaper than the laptop, but the laptop is more powerful.”",3],["5. “We’re looking for a personal computer. Have you got any fairly basic ones?”",4],["6. “What’s the storage capacity of the SSD?”",5],["7. “How much is it?”",6],["8. “They feature a camera built into the display.”",1]],"How to do it: read the sentence. Click its function.")]},
+{t:"Speaking: comparison challenge",m:12,s:["Speaking"],w:[raw("<p>Use these products for the cards below.</p>"+FICT+P_AERO+P_ATLAS+P_POCKET+P_TITAN),cards("Draw a card and answer in 60 seconds",["Compare the Aero 15 and the Pocket X. Say five true sentences with more…than, less…than or not as…as.","Describe the Atlas desktop PC using has, runs at, features and comes with.","Give two reasons to buy the Titan workstation and two reasons not to buy it.","Which line on the Aero 15 sheet is real information and which is only marketing? Explain.","Persuade me to upgrade the RAM instead of buying a new laptop. Use at least two comparatives."],60,"How to run it: Vadim draws a card and speaks for 60 seconds while teacher writes down every correct and every wrong sentence. After the timer, teacher reads three sentences aloud: two correct and one with a mistake. Vadim finds the mistake. No role play: this is a speaking challenge.")]},
+{t:"Error detective: spot the mistake aloud",m:6,s:["Grammar","Speaking"],w:[open("Teacher reads each sentence. Vadim hears the mistake and corrects it",[["1. The Atlas have 32 GB of RAM.","The Atlas has 32 GB of RAM."],["2. The Pocket X is more cheaper than the Aero 15.","The Pocket X is cheaper than the Aero 15."],["3. The Aero 15 runs in 4.7 GHz.","The Aero 15 runs at 4.7 GHz."],["4. This laptop is as powerful than that one.","This laptop is as powerful as that one."],["5. How much memory does it has?","How much memory does it have?"],["6. The Titan is the most powerful from all the computers.","The Titan is the most powerful of all the computers."]],"How to run it: teacher reads the sentence slowly. Vadim says Stop when he hears the mistake and corrects it. Only then click Show answer.")]},
+{t:"Writing: email to a shop (suggested)",m:4,s:["Writing"],w:[say("Suggested (can be homework)",["Write an email (6 to 8 sentences) to a computer shop. Say what you are looking for, ask for three technical specs and ask the price. Use language from the help box."])]},
+INT(["Explain the difference between an SSD and a hard drive to a customer who is 70 and has never used a laptop.","A client says your recommended laptop is too expensive. Persuade them without lowering the price.","Describe the specs of your phone in 30 seconds as if you were advertising it.","What is the most misleading thing in computer advertising? Give an example.","A customer wants a laptop that is fast, cheap and light. Tell them honestly why they cannot have all three.","Which spec is the most overrated and which is the most underrated? Why?"]),
+WRAP(3,"Can you use at least five phrases from the help box without looking? Say them.")]},
+3:{t:"Lesson 3: Role play and choosing the right computer",aim:"read product descriptions, play a buying role-play, and choose the best computer for four different people after a listening.",s:[
+{t:"Warm-up: hot takes",m:6,s:["Speaking"],w:[cards("Draw a card: agree or disagree, and give two reasons",["16 GB of RAM is enough for everybody.","Within ten years, smartphones will replace laptops.","A good webcam matters more than a good processor for most office workers.","It is always better to buy the most expensive model.","Cloud storage makes local drives completely unnecessary.","Companies should let employees choose their own computers."],40,"How to run it: Vadim draws a card, says Agree or Disagree and gives two reasons in 40 seconds. Teacher always takes the opposite side once (But what about…?). Vadim must reply in one sentence.")]},
+{t:"Role play: buying a computer",m:18,s:["Speaking","Reading"],w:[raw("<h4>Work in pairs. One of you wants to buy a computer, the other is the shop assistant. Use the prompts and product descriptions below to role play the conversation.</h4>"+FICT+P_AERO+P_ATLAS+P_POCKET+'<div class="ex"><p><b>Shop assistant</b></p><ul><li>Greet the customer and offer help.</li><li>Show the customer two possible models.</li><li>Give technical specs (describe the processor, RAM and storage capacity). Compare the two different models.</li><li>Give the information required. Compare the two models.</li><li>Answer, and mention any final details that might persuade the customer to buy the computer.</li></ul><p><b>Customer</b></p><ul><li>Explain what you are looking for.</li><li>Ask for some technical specs.</li><li>Ask about any further technical specs (SSD, monitor, communications, etc.).</li><li>Ask the price.</li><li>Decide which computer to buy or leave the shop.</li></ul></div>'),say("How to run it",["Round 1 (6 minutes): teacher is the customer, Vadim is the shop assistant. Follow the five prompts in order.","Round 2 (6 minutes): swap. Vadim is the customer and teacher is the assistant. Teacher chooses a different pair of products.","After each round: teacher gives two things done well and two corrections (delayed error correction)."])]},
+{t:"Listening 4A",m:14,s:["Listening","Reading","Speaking"],w:[raw(AUD+"<h4>Listen to four people talking about their computer needs and take notes. In pairs, read the descriptions from the computer shop website and choose the most suitable computer for each person. Give reasons for your choices.</h4><p>Speaker 1 ________________ &nbsp; Speaker 3 ________________</p><p>Speaker 2 ________________ &nbsp; Speaker 4 ________________</p><p class='note'>Teacher: check with the audio.</p>"+FICT+P_AERO+P_ATLAS+P_POCKET+P_TITAN)]},
+{t:"Reading questions",m:6,s:["Reading"],w:[open("Answer about the four products",[["1. Which device has the most RAM?","The Titan workstation (128 GB)."],["2. Which is the only one with 5G?","The Pocket X smartphone."],["3. Which would be best for a gamer, and why?","The Atlas desktop PC: fast processor, dedicated graphics card and a 4K monitor."],["4. Which can you carry and use all day?","The Aero 15 laptop: battery life up to 14 hours."],["5. Which two products are the least suitable for an accountant who works in an office? Explain why.","Open answer (for example the Titan: too powerful and too expensive; the Pocket X: screen too small)."]],"How to do it: find the answer in the descriptions. Answer aloud. Then click to check.")]},
+INT(["Your team of ten developers needs computers. Desktops are cheaper and laptops are more flexible. Recommend one and explain the risks of your choice.","A designer’s computer is very slow when rendering video. List the possible causes in order of likelihood and say what you would check first.","Cloud workstation or a physical workstation under the desk: which would you choose for a remote team and why?","Explain what future-proof means when buying a computer, and whether it is really possible.","What would you say to a manager who wants to buy the same cheap laptop for everyone in the company?","Explain the trade-off between battery life and performance to a non-technical person."]),
+WRAP(3,"Can you compare two products and give reasons for your choice? Say three sentences.")]},
+4:{t:"Lesson 4: Vocabulary tree and recommending a computer",aim:"decide under pressure what to buy, match your priorities to a product, organise computer vocabulary, and write an email recommending a computer.",s:[
+{t:"Warm-up: budget challenge",m:6,s:["Speaking","Grammar"],w:[cards("Draw a card and decide within 90 seconds",["You have £800. Decide what you buy for yourself and what you give up.","You are a student with £500 who programs and watches films. What do you buy?","A company gives your team of three £6,000. Decide how to share it.","You can spend £3,000 but must keep £500 for accessories. Decide.","Your laptop broke the day before a deadline. You have £700 and one day. Decide now."],90,"How to run it: Vadim draws a card and decides aloud. Target language: I would… because… even though… Teacher interrupts once with: What are you giving up? Then Vadim justifies it.")]},
+{t:"Read: three modern computers",m:10,s:["Reading"],w:[raw("<p>Read the descriptions of three computers. Click 🔊 to hear any word you are not sure about.</p>"+FICT+bank(["convertible","stylus","touch screen","video memory","QHD","lightweight"])+P_FLIP+P_VISION+P_FORGE),open("Answer",[["1. Which one has a touch screen and a stylus pen?","The Flip 13 convertible laptop."],["2. Which is the lightest?","The Flip 13 (1.3 kg)."],["3. Which laptop has the largest screen?","The Vision 17 (17.3 inches)."],["4. Which one can you upgrade with extra parts?","The Forge desktop PC (more RAM, a second SSD and a 4K monitor)."]],"How to do it: find the answer in the descriptions. Answer aloud. Then click to check.")]},
+{t:"Which computer is closest to your ideal?",m:8,s:["Speaking"],w:[raw("<p><b>Look at the notes you made about your ideal computer system in Unit 3. What did you want? Look again at the descriptions of the computers above and choose the one that is closest to your ideal. In pairs, discuss your choices.</b></p>"),pick("Tap your three most important priorities",["battery life","portability","a big screen","processing power","graphics","low price","lots of storage","a stylus","a good webcam and microphone","upgradeable parts"],3,"How to run it: 1) Vadim taps three priorities. 2) He checks the three descriptions above and chooses the closest match (2 minutes). 3) He explains: It’s closest to my ideal because… The only problem is… 4) Teacher says: change one priority. Does your choice change?")]},
+{t:"Vocabulary tree",m:12,s:["Vocabulary"],w:[
+raw("<p>Designing word trees and spidergrams can help you build up your own mental map of vocabulary areas. Look at the list of terms and put each one in an appropriate place on the word tree. The first one (processor) has been done for you. Click 🔊 to hear the words.</p>"+TREE),
+sel("Where does each term go?",["CPU","Main memory","Peripherals"],[["ROM",1,"ROM"],["expandable memory",1,"expandable memory"],["ALU",0,"ALU"],["DIMMs",1,"DIMMs"],["hard drive",2,"hard drive"],["RAM",1,"RAM"],["computer brain",0,"computer brain"],["byte",1,"byte"],["DVD",2,"DVD"],["system clock",0,"system clock"],["keyboard",2,"keyboard"],["mouse",2,"mouse"],["gigahertz",0,"gigahertz"],["printer",2,"printer"],["megabyte",1,"megabyte"],["webcam",2,"webcam"],["registers",0,"registers"],["SSD (modern)",2,"SSD"],["core (modern)",0,"core"]],"How to do it: read the term. Click the branch of the tree where it belongs."),
+say("Speak",["Choose one branch. Explain it to your partner using all the words on that branch."])]},
+{t:"Recommending a computer: write an email",m:7,s:["Writing"],w:[say("Write",["A friend has asked you to recommend a computer that suits his needs. He needs to be able to access the Internet, play games and work with graphics, music and video files. Write an email describing its technical features and saying why you recommend it.","Use: I would recommend… / It has… / It runs at… / The… can hold… / It is more… than… / I recommend it because…","Aim for 8 to 10 sentences. Optional online task from the book: www.cambridge.org/elt/ict"])]},
+{t:"Mock job interview: three rounds",m:14,s:["Speaking"],w:[
+cards("Round 1: your experience (60 seconds each)",["Describe a technical decision you made that affected other people. How did you explain your reasoning?","What is the biggest misconception your colleagues have about your job?","Tell me about a time you recommended something and it turned out to be wrong."],60,"How to run it: teacher plays the interviewer. After each answer ask one probe: What was the result? What would you do differently?"),
+cards("Round 2: scenarios (90 seconds each)",["A new colleague starts on Monday and has no computer. You have £1,200 and one day. Say exactly what you buy and why.","A client demands the most powerful computer for office email. How do you respond?","You discover that a laptop you recommended last month has a serious design problem. Walk me through what you do next."],90,"How to run it: stay in role as the interviewer. Probe: What if the client refuses? What if the budget is cut by half?"),
+cards("Round 3: curveballs (60 seconds each)",["Convince me that a smartphone could replace a laptop for a developer. Then convince me of the opposite.","If you could upgrade only one component in every computer in the world, which would it be and why?","Where will personal computers be in ten years, and how will your job change?"],60,"How to run it: no preparation time. After the third card, give feedback: two strengths and two things to improve.")]},
+WRAP(3,"Can you recommend a computer and give reasons? Which round of the interview was the hardest?")]}
+};
+/* ---------- engine ---------- */
+const app=document.getElementById("app");
+const choice=(opts,vals,ans)=>`<span class="ch" data-a="${ans}">${opts.map((o,j)=>`<button type="button" class="cb" data-o="${vals[j]}">${o}</button>`).join("")}</span>`;
+function wid(w){
+ if(w.k==="raw")return `<div class="w">${w.html}</div>`;
+ let h=`<div class="w"><h4>${w.title}</h4>`+(w.how?`<p class="note">${w.how}</p>`:"");
+ const btn=`<button class="b" data-do="chk">Run check</button><button class="b" data-do="key">Reveal answers</button> <span class="sc"></span>`;
+ if(w.k==="say")h+="<ul>"+w.items.map(i=>`<li>${i}</li>`).join("")+"</ul>";
+ if(w.k==="sel")h+=w.items.map(i=>`<div class="r"><span>${i[2]?spb(i[2]):""}${i[0]}</span>${choice(w.opts,w.opts.map((_,j)=>j),i[1])}</div>`).join("")+btn;
+ if(w.k==="gap")h+=w.items.map(i=>`<div class="r"><span>${i[0]}${w.bank?choice(w.bank,w.bank,i[1].join("|")):`<input class="g" data-a="${i[1].join("|")}" aria-label="gap" autocomplete="off">`} ${i[2]||""}</span></div>`).join("")+btn;
+ if(w.k==="cards")h+=`<div class="qc" data-q="${encodeURIComponent(JSON.stringify(w.items))}" data-sec="${w.sec||40}"><div class="qbox">Press “Next card”.</div><div><button class="b" data-do="next">Next card</button><button class="b" data-do="tm">Start ${w.sec||40} s timer</button><span class="sc qn"></span> <span class="sc qt" style="font-size:1.1rem;color:var(--amb)"></span></div></div>`;
+ if(w.k==="pick")h+=`<div class="pkw" data-max="${w.max}">`+w.items.map(i=>`<button type="button" class="cb pk">${i}</button>`).join("")+`</div><span class="sc">0 / ${w.max} chosen</span>`;
+ if(w.k==="open")h+=w.items.map(i=>`<div class="r"><span>${i[0]}<div class="ans">${i[1]}</div></span><button class="b sm" data-do="rev">Show answer</button></div>`).join("");
+ return h+"</div>";
+}
+function render(n){
+ const d=L[n];
+ app.innerHTML=`<h2>// ${d.t}</h2><div class="aim"><b>Aim:</b> By the end of the lesson you can ${d.aim}</div>`+d.s.map((s,i)=>`<details class="stage" ${i===0?"open":""}><summary><span>${s.s.map(x=>`<span class="sk">${x}</span>`).join("")}${s.t}</span><span class="min">${s.m} min</span></summary><div class="in">${s.w.map(wid).join("")}</div></details>`).join("");
+}
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+app.addEventListener("click",e=>{
+ const s=e.target.closest("[data-s]");if(s){spk(s.dataset.s);return}
+ const pk=e.target.closest(".pk");
+ if(pk){const w=pk.parentNode;if(!pk.classList.contains("on")&&w.querySelectorAll(".pk.on").length>=+w.dataset.max)return;pk.classList.toggle("on");w.nextElementSibling.textContent=w.querySelectorAll(".pk.on").length+" / "+w.dataset.max+" chosen";return}
+ const nx=e.target.closest("button[data-do=next]");
+ if(nx){const q=nx.closest(".qc"),arr=JSON.parse(decodeURIComponent(q.dataset.q));if(!q._d||!q._d.length){q._d=arr.map((_,i)=>i).sort(()=>Math.random()-.5);q._n=0}const i=q._d.pop();q._n++;q.querySelector(".qbox").textContent=arr[i];q.querySelector(".qn").textContent=q._n+" / "+arr.length;clearInterval(window._tm);q.querySelector(".qt").textContent="";return}
+ const tm=e.target.closest("button[data-do=tm]");
+ if(tm){const q=tm.closest(".qc"),el=q.querySelector(".qt");let t=+q.dataset.sec;clearInterval(window._tm);el.textContent=t+" s";window._tm=setInterval(()=>{t--;el.textContent=t>0?t+" s":"Time!";if(t<=0)clearInterval(window._tm)},1000);return}
+ const c=e.target.closest(".cb");
+ if(c){const p=c.parentNode;p.dataset.v=c.dataset.o;p.querySelectorAll(".cb").forEach(x=>x.classList.toggle("on",x===c));p.classList.remove("ok","no");return}
+ const b=e.target.closest("button[data-do]");if(!b)return;
+ const a=b.dataset.do;
+ if(a==="rev"){b.closest(".r").classList.toggle("open");return}
+ const w=b.closest(".w"),f=[...w.querySelectorAll(".ch,input.g")];
+ let ok=0;
+ f.forEach(x=>{
+  const ans=x.dataset.a.split("|"),isC=x.classList.contains("ch");
+  if(a==="key"){if(isC){x.dataset.v=ans[0];x.querySelectorAll(".cb").forEach(y=>y.classList.toggle("on",y.dataset.o===ans[0]))}else x.value=ans[0]}
+  const v=isC?(x.dataset.v||""):x.value;
+  const right=ans.map(norm).includes(norm(v));
+  if(a==="key"||v!==""){x.classList.toggle("ok",right);x.classList.toggle("no",!right)}
+  if(right)ok++;
+ });
+ w.querySelector(".sc").textContent=ok+" / "+f.length;
+});
+const tabs=document.querySelectorAll(".tab");
+function go(n){tabs.forEach(x=>x.setAttribute("aria-selected",x.dataset.l===n));render(n)}
+tabs.forEach(t=>t.addEventListener("click",()=>{location.hash=t.dataset.l;go(t.dataset.l);window.scrollTo(0,0)}));
+const h0=["1","2","3","4"].includes(location.hash.slice(1))?location.hash.slice(1):"1";
+go(h0);
+</script>
+</body>
+</html>

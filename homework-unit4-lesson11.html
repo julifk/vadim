@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 11: Unit 4, Lesson 11</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1621;--card:#16212e;--ink:#dbe4ee;--mut:#8a9bb0;--acc:#5ad1e6;--amb:#f4b860;--line:#26364a;--ok:#7bd88f;--no:#ff7b72;--mono:"JetBrains Mono","SF Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:auto;padding:30px 20px 60px}
+h1,h2,h4{font-family:var(--mono);font-weight:600}
+h1{font-size:1.6rem;margin:0 0 6px}
+h1:before{content:"> ";color:var(--acc)}
+h2{font-size:1.1rem;color:var(--amb);margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 10px}
+a.back{color:var(--acc);font:.9rem var(--mono)}
+.w{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px 16px;margin:10px 0;box-shadow:inset 0 2px 0 var(--acc)}
+.w h4{margin:0 0 4px;font-size:.95rem;color:var(--acc)}
+.tip{color:var(--mut);font-size:.9rem;margin:0 0 8px}
+.r{padding:7px 0;border-top:1px dashed var(--line)}
+.n{font:.85rem var(--mono);color:var(--amb);margin-right:8px}
+input.g{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;width:11em;max-width:100%}
+.hint{font:.85rem var(--mono);color:var(--mut)}
+.ok{border-color:var(--ok)!important;background:#16301f!important}
+.no{border-color:var(--no)!important;background:#3a1b1d!important}
+button.b{font:.85rem var(--mono);border:1px solid var(--acc);color:var(--acc);background:transparent;padding:5px 12px;border-radius:6px;cursor:pointer;margin:10px 8px 0 0}
+button.b:hover{background:var(--acc);color:var(--bg)}
+.sc{color:var(--mut);font:.85rem var(--mono)}
+textarea.wt{width:100%;font:1rem/1.6 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.ad{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:6px 14px;margin:8px 0}.ad h4{margin:0 0 2px;color:var(--amb)}.ad ul{margin:2px 0 4px;padding-left:20px}.ck{list-style:none;padding:0;margin:6px 0}.ck li:before{content:"[ ] ";font-family:var(--mono);color:var(--mut)}.ck li.d{color:var(--ok)}.ck li.d:before{content:"[x] ";color:var(--ok)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:0 0 14px"><a class="back" href="index.html">&lt; back to contents</a></p>
+<h1>Homework 11: Unit 4, Lesson 11</h1>
+<p class="sub">30 gap-fills and a writing challenge, based on our lesson on 11 December: in a computer shop. Type one word in each gap (short forms like don’t and I’d are fine). The writing task at the end is the big challenge: take your time.</p>
+<div id="app"></div>
+<h2>// G. Writing challenge: advise a friend</h2>
+<div class="w" id="wr">
+<p class="tip">Your friend Anna is a freelance journalist. She travels every week and has a budget of £1,200. She sends you a message: “I can’t decide between a laptop and a desktop. Which one should I buy? What about the warranty? Should I trade in my old laptop?” Write her an email of 130 to 170 words. Compare the two computers, recommend one, and say what you would do about the warranty and the trade-in. Use the checklist: it ticks while you write.</p>
+<div class="ad"><h4>Aero 15 laptop · £1,099</h4><ul><li>12-core processor at up to 4.7 GHz</li><li>16 GB RAM, expandable to 32 GB · 1 TB SSD</li><li>15.6-inch OLED display · battery life up to 14 hours</li><li>Manufacturer’s warranty: two years · Trade-in: up to £150 off your old laptop</li></ul></div>
+<div class="ad"><h4>Atlas desktop PC · £1,349</h4><ul><li>16-core processor at 4.2 GHz</li><li>32 GB DDR5 RAM, expandable to 128 GB · 2 TB NVMe SSD</li><li>Dedicated graphics card · 27-inch 4K monitor included</li><li>Manufacturer’s warranty: one year (extra year £80) · Trade-in: not accepted</li></ul></div>
+<p class="note" style="margin:6px 0 0;font:.85rem var(--mono);color:var(--mut)">These products are fictional, made for practice.</p>
+<ul class="ck" id="wl"></ul>
+<textarea class="wt" id="wtxt" rows="12" placeholder="Hi Anna, ..."></textarea>
+<div class="sc" id="wcount">0 words</div>
+</div>
+<h2>// Send to Julia</h2>
+<div class="w" id="send">
+<p class="tip">Fill in the gaps above, then press Send. Julia gets your score, errors, time spent and a summary of your mistakes by email, and writes feedback. Note: Julia is also told when you open this page.</p>
+<label class="hint" for="who">Your name</label><br>
+<input class="g" id="who" value="Vadim" style="width:14em" autocomplete="off">
+<div><button class="b" id="go">Send to Julia</button><span class="sc" id="st"></span></div>
+<pre id="rep" style="display:none;white-space:pre-wrap;margin:12px 0 0;font:.85rem/1.5 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px"></pre>
+<div id="fb" style="display:none">
+<p class="tip" style="margin-top:12px">If sending did not work, use one of these. The text below has all your answers.</p>
+<textarea id="txt" readonly rows="10" style="width:100%;font:.85rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea>
+<div><button class="b" id="cp">Copy text</button><a class="b" id="wa" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">WhatsApp</a><a class="b" id="ml" style="text-decoration:none;display:inline-block">Email (uulia@hotmail.com)</a></div>
+</div>
+</div>
+</main>
+<script>
+const S=[
+{t:"A. Would: imaginary choices and decisions",tip:"For an imaginary situation or a polite decision, use would (or 'd) + verb: I would look for a light laptop. A faster router would improve my work. Negative: wouldn’t. After would the verb has no -s and no -ing: I would look, not I will looking.",
+ i:[
+ ["A faster router "," improve my digital life, because many devices need a stable connection.",["would"],"(imaginary choice)"],
+ ["If the budget were bigger, I "," buy a bigger SSD.",["would","'d"],""],
+ ["For a journalist who travels every week, I "," look for a light laptop.",["would","'d"],""],
+ ["I "," need to sit next to a socket if the battery lasted 14 hours.",["wouldn't","would not"],"(negative)"],
+ ["What "," you do if the shop did not have your laptop in stock?",["would"],"(question)"]]},
+{t:"B. Subject and verb: who, which and -s",tip:"After who or which the verb agrees with the noun before it. One journalist = travels. Two journalists = travel. Both laptops come, but every Mac comes. The laptop which costs more has more RAM.",
+ i:[
+ ["A developer who "," every week needs a light laptop.",["travels"],"(travel)"],
+ ["Developers who "," every week need a light laptop.",["travel"],"(travel)"],
+ ["The laptop which costs more "," more RAM than the other one.",["has"],"(have)"],
+ ["Both laptops "," with a DVD drive.",["come"],"(come)"],
+ ["Every Mac "," with the latest operating system installed.",["comes"],"(come)"]]},
+{t:"C. Comparing: as … as, twice as, more … than",tip:"Equal: as + adjective + as. Not equal: not as heavy as. Multiples: twice as expensive as. Different amount: more RAM than, a lower resolution than. With two things say the other one, not the second one: more RAM than the other one.",
+ i:[
+ ["This laptop is twice "," expensive as that one.",["as"],""],
+ ["The MacBook is not as heavy "," the iMac.",["as"],""],
+ ["The first laptop has "," RAM than the other one: 16 GB against 8 GB.",["more"],""],
+ ["The cheaper laptop has a "," screen resolution than the expensive one.",["lower"],"(low)"],
+ ["An SSD is much "," than a hard drive when you open big files.",["faster"],"(fast)"]]},
+{t:"D. Prepositions on a spec sheet",tip:"Learn the whole chunk: suitable for home users, expandable to 32 GB, upgrade from 16 GB to 32 GB, running at 2 GHz, it depends on your needs, I prefer a laptop to a desktop.",
+ i:[
+ ["The iMac is suitable "," home users and small offices.",["for"],""],
+ ["The RAM is expandable "," 32 GB.",["to"],""],
+ ["You can upgrade the RAM "," 16 GB to 32 GB.",["from"],""],
+ ["The processor is running "," 2 GHz.",["at"],""],
+ ["It all depends "," your needs. I prefer a laptop to a desktop.",["on"],""]]},
+{t:"E. Shop words: warranty, trade-in, in stock, discount",tip:"A manufacturer’s warranty comes from the company that made the product. The shop can add an extra warranty. You trade in an old device. A model is in stock or out of stock. You pay a lot more when there is no discount.",
+ i:[
+ ["The "," warranty covers repairs for two years, and the shop adds one more year.",["manufacturer’s","manufacturer's","manufacturers","manufacturers'","manufacturer"],"(the company that makes it)"],
+ ["I always "," in my old phone when I buy a new one.",["trade"],"(exchange old for new)"],
+ ["Sorry, that model is not "," stock at the moment.",["in"],""],
+ ["Students get a 10% "," on all laptops.",["discount"],"(a lower price)"],
+ ["I paid a "," more than I wanted because there was no discount.",["lot"],""]]},
+{t:"F. Telling a story in the past",tip:"A story in the past stays in the past: could, not can. At that time, not in this time. While = at the same time as something longer. Past perfect (had + past participle) shows an action that happened earlier. We say go on holiday (British).",
+ i:[
+ ["Everyone was busy and nobody else "," help me.",["could"],"(was able to)"],
+ ["We joined the team last year. "," that time, everything was new to us.",["at"],""],
+ ["I was trying to fix the bug "," everyone else was having lunch.",["while"],"(during the time that)"],
+ ["When I came back from holiday, I found that my colleague "," rewritten my configuration.",["had"],""],
+ ["After the release, I went "," holiday for two weeks.",["on"],""]]}
+];
+let n=0;
+document.getElementById("app").innerHTML=S.map(s=>`<h2>// ${s.t}</h2><div class="w"><p class="tip">${s.tip}</p>`+s.i.map(i=>{n++;return `<div class="r"><span class="n">${n}</span>${i[0]}<input class="g" data-a="${i[2].join("|")}" aria-label="gap ${n}" autocomplete="off"> ${i[1]} <span class="hint">${i[3]}</span></div>`}).join("")+`<button class="b" data-do="chk">Run check</button><button class="b" data-do="key">Reveal answers</button> <span class="sc"></span></div>`).join("");
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+const TO="uulia@hotmail.com",EP="https://formsubmit.co/ajax/"+TO;
+const $=id=>document.getElementById(id);
+function post(o){return fetch(EP,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(j.success===false||j.success==="false")throw 0})}
+let revealed=0,last=Date.now(),active=0;const t0=Date.now();
+["input","click","keydown","change"].forEach(ev=>document.addEventListener(ev,()=>{last=Date.now()}));
+setInterval(()=>{if(!document.hidden&&Date.now()-last<60000)active++},1000);
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function sentence(r,v){let s="";r.childNodes.forEach(c=>{if(c.nodeType===1&&c.matches("input.g"))s+=v;else if(!(c.nodeType===1&&c.matches(".n,.hint")))s+=c.textContent});return s.replace(/\s+/g," ").trim()}
+function collect(){
+ const name=$("who").value.trim()||"Vadim";
+ let ok=0,wrong=0,blank=0,rev=0,fixed=0,tot=0;const topics=[],mist=[],fix=[];
+ document.querySelectorAll("#app h2").forEach(h=>{
+  const t=h.textContent.replace(/^\/\/\s*/,"").trim();let tk=0,tt=0;
+  h.nextElementSibling.querySelectorAll(".r").forEach(r=>{
+   const c=r.querySelector("input.g"),ans=c.dataset.a.split("|"),v=c.value.trim(),num=r.querySelector(".n").textContent;
+   const right=ans.map(norm).includes(norm(v));tot++;tt++;
+   if(c.dataset.rev){rev++;mist.push("#"+num+" "+sentence(r,"___")+"\n   revealed the answer without trying: "+ans[0])}
+   else if(!v){blank++;mist.push("#"+num+" "+sentence(r,"___")+"\n   left blank. Correct: "+ans[0])}
+   else if(right){ok++;tk++;if(c.dataset.fw){fixed++;fix.push("#"+num+" first wrote \""+c.dataset.fw+"\", then corrected to \""+v+"\"")}}
+   else{wrong++;mist.push("#"+num+" "+sentence(r,"___")+"\n   wrote: "+v+" | correct: "+ans[0])}
+  });
+  topics.push([t,tk,tt]);
+ });
+ const wt=$("wtxt").value.trim(),words=wt?wt.split(/\s+/).length:0,wchk=WC.map(c=>(c[1](wt)?"[x] ":"[ ] ")+c[0]),wdone=wchk.filter(x=>x[1]=="x").length;
+ const pct=Math.round(100*ok/tot),time=mmss(active),weak=topics.filter(x=>x[1]<x[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
+ const text=["HOMEWORK 11 REPORT: Unit 4, Lesson 11","Student: "+name,"Sent: "+new Date().toLocaleString("en-GB"),"",
+ "SCORE: "+ok+"/"+tot+" ("+pct+"%)",
+ "Correct: "+ok+" | Errors: "+wrong+" | Left blank: "+blank+" | Answer revealed: "+rev,
+ "Corrected after Run check: "+fixed,
+ "Time spent (active): "+time+" | Page open: "+mmss(Math.round((Date.now()-t0)/1000)),
+ "Reveal answers pressed: "+revealed+" time(s)","",
+ "BY TOPIC",...topics.map(x=>x[0]+": "+x[1]+"/"+x[2]),"",
+ "MISTAKES TO REVIEW ("+mist.length+")",...(mist.length?mist:["None. Well done!"]),"",
+ ...(fix.length?["SELF-CORRECTED",...fix,""]:[]),
+ "WRITING ("+words+" words; checklist "+wdone+" / "+WC.length+")",...wchk,"",wt||"(not written)","",
+ "SUMMARY: "+(weak.length?"needs most work on "+weak.slice(0,3).map(x=>x[0]+" ("+x[1]+"/"+x[2]+")").join("; ")+".":"all topics correct.")].join("\n");
+ return {name,ok,wrong,blank,rev,tot,pct,fixed,time,text,words,wdone};
+}
+try{if(!sessionStorage.getItem("hw-ping-u4l11")){sessionStorage.setItem("hw-ping-u4l11","1");
+ post({_subject:"Vadim opened the homework page",message:"Opened: Unit 4, Lesson 11 homework",_captcha:"false"}).catch(()=>{});}}catch(e){}
+const WC=[["would or 'd for a recommendation",t=>/\b(would|'d)\b/i.test(t.replace(/’/g,"'"))],["a comparison with than",t=>/\bthan\b/i.test(t)],["as … as (or twice as … as)",t=>/\bas\b[^.!?]{1,40}\bas\b/i.test(t)],["a relative clause with who, which or that",t=>/\b(who|which|that)\s+\w+/i.test(t)],["both words: warranty and trade-in",t=>/warranty/i.test(t)&&/trade[ -]?in/i.test(t)],["suitable for, depends on or expandable to",t=>/\b(suitable for|depends on|expandable to)\b/i.test(t)]];
+$("wl").innerHTML=WC.map(c=>`<li>${c[0]}</li>`).join("");
+function wupd(){const t=$("wtxt").value.trim(),n=t?t.split(/\s+/).length:0;let k=0;[...$("wl").children].forEach((li,i)=>{const d=WC[i][1](t);li.classList.toggle("d",d);if(d)k++});$("wcount").textContent=n+" words · checklist "+k+" / "+WC.length+" · target 130 to 170 words"}
+$("wtxt").addEventListener("input",wupd);wupd();
+$("go").addEventListener("click",()=>{
+ const d=collect();$("st").textContent=" Sending…";$("rep").style.display="block";$("rep").textContent=d.text;
+ post({_subject:"Homework 11, Unit 4, Lesson 11 – "+d.name+" ("+d.ok+"/"+d.tot+", "+d.time+")",name:d.name,score:d.ok+"/"+d.tot,correct:d.ok,errors:d.wrong,blank:d.blank,revealed:d.rev,time_spent:d.time,writing_words:d.words,writing_checklist:d.wdone+"/"+WC.length,message:d.text,_captcha:"false"})
+ .then(()=>{$("st").textContent=" Sent! Julia will send feedback."})
+ .catch(()=>{$("st").textContent=" Could not send. Use the options below.";
+  $("fb").style.display="block";$("txt").value=d.text;
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(d.text);
+  $("ml").href="mailto:"+TO+"?subject="+encodeURIComponent("Homework 11, Unit 4, Lesson 11 – "+d.name)+"&body="+encodeURIComponent(d.text)});
+});
+$("cp").addEventListener("click",()=>{const t=$("txt");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}$("cp").textContent="Copied!"});
+document.getElementById("app").addEventListener("input",e=>{if(e.target.dataset)delete e.target.dataset.rev});
+document.getElementById("app").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-do]");if(!b)return;
+ const a=b.dataset.do,w=b.closest(".w"),f=[...w.querySelectorAll("input.g")];let ok=0;
+ if(a==="key")revealed++;
+ f.forEach(x=>{const ans=x.dataset.a.split("|").map(norm);
+  if(a==="key"){if(!ans.includes(norm(x.value)))x.dataset.rev="1";x.value=x.dataset.a.split("|")[0]}
+  const right=ans.includes(norm(x.value));
+  if(a==="chk"&&x.value.trim()!==""&&!right&&!x.dataset.fw)x.dataset.fw=x.value.trim();
+  if(a==="key"||x.value!==""){x.classList.toggle("ok",right);x.classList.toggle("no",!right)}
+  if(right)ok++});
+ w.querySelector(".sc").textContent=ok+" / "+f.length;
+});
+</script>
+</body>
+</html>
