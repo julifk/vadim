@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 12: Unit 4, Lesson 12</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1621;--card:#16212e;--ink:#dbe4ee;--mut:#8a9bb0;--acc:#5ad1e6;--amb:#f4b860;--line:#26364a;--ok:#7bd88f;--no:#ff7b72;--mono:"JetBrains Mono","SF Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:auto;padding:30px 20px 60px}
+h1,h2,h4{font-family:var(--mono);font-weight:600}
+h1{font-size:1.6rem;margin:0 0 6px}
+h1:before{content:"> ";color:var(--acc)}
+h2{font-size:1.1rem;color:var(--amb);margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 10px}
+a.back{color:var(--acc);font:.9rem var(--mono)}
+.w{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px 16px;margin:10px 0;box-shadow:inset 0 2px 0 var(--acc)}
+.w h4{margin:0 0 4px;font-size:.95rem;color:var(--acc)}
+.tip{color:var(--mut);font-size:.9rem;margin:0 0 8px}
+.r{padding:7px 0;border-top:1px dashed var(--line)}
+.n{font:.85rem var(--mono);color:var(--amb);margin-right:8px}
+input.g{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;width:11em;max-width:100%}
+select.g{width:auto;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;max-width:100%}
+textarea.wr{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.hint{font:.85rem var(--mono);color:var(--mut)}
+.ok{border-color:var(--ok)!important;background:#16301f!important}
+.no{border-color:var(--no)!important;background:#3a1b1d!important}
+button.b{font:.85rem var(--mono);border:1px solid var(--acc);color:var(--acc);background:transparent;padding:5px 12px;border-radius:6px;cursor:pointer;margin:10px 8px 0 0}
+button.b:hover{background:var(--acc);color:var(--bg)}
+.sc{color:var(--mut);font:.85rem var(--mono)}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle;margin:2px 4px}
+.ch.long{display:flex;flex-direction:column;align-items:stretch;margin:6px 0}
+.chip{font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:3px 12px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--acc)}
+.chip.on{border-color:var(--acc);background:#12333c;color:var(--acc)}
+.ch.ok .chip.on{border-color:var(--ok);background:#16301f;color:var(--ok)}
+.ch.no .chip.on{border-color:var(--no);background:#3a1b1d;color:var(--no)}
+ul.rq{margin:6px 0 10px 0;padding-left:20px;color:var(--ink);font-size:.95rem}
+ul.rq li{margin:2px 0}
+table.rl{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0 12px}
+table.rl th,table.rl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.rl th{color:var(--acc);font-family:var(--mono);font-weight:600}
+.ex{font-family:var(--mono);font-size:.9rem;color:var(--ok)}
+.bad{font-family:var(--mono);font-size:.9rem;color:var(--no);text-decoration:line-through}
+.rule p{margin:6px 0}
+.rule h4{margin-top:14px}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:0 0 14px"><a class="back" href="index.html">&lt; back to contents</a></p>
+<h1>Homework 12: Unit 4, Lesson 12</h1>
+<p class="sub">45 gap-fills based on the mistakes from our lesson on 15 December: a / an / the, countable and uncountable nouns, how much / how many, and a few other things from the lesson. Read the rule first (it is in Russian), then do the exercises. Some gaps are drop-down choices, some you type. No word banks. Short forms like didn't are fine.</p>
+
+<h2>// Правило: a / an / the и исчисляемые / неисчисляемые</h2>
+<div class="w rule" lang="ru">
+<h4>1. Сначала спроси себя: это можно посчитать?</h4>
+<p>Если можно сказать «один, два, три» — существительное <b>исчисляемое</b> (a laptop, two laptops). Если нельзя — <b>неисчисляемое</b> (water, bread, information).</p>
+<table class="rl">
+<tr><th></th><th>Единственное число</th><th>Множественное число</th></tr>
+<tr><td><b>Исчисляемое</b></td><td>всегда нужен артикль или другое слово: <span class="ex">a laptop, the laptop, my laptop</span>. Голое <span class="bad">laptop</span> нельзя.</td><td>без артикля (вообще) или <span class="ex">the</span> (конкретные): <span class="ex">laptops, the laptops</span></td></tr>
+<tr><td><b>Неисчисляемое</b></td><td>без артикля (вообще) или <span class="ex">the</span> (конкретное): <span class="ex">water, the water</span>. <b>Никогда</b> <span class="bad">a / an</span> и никогда <span class="bad">-s</span>.</td><td>нет множественного числа: <span class="bad">informations, advices, softwares</span></td></tr>
+</table>
+<p>Глагол к неисчисляемому ставим в единственном числе: <span class="ex">The software is expensive.</span></p>
+
+<h4>2. a или an: смотри на звук, а не на букву</h4>
+<p><b>an</b> перед гласным звуком, <b>a</b> перед согласным звуком. Артикль a / an значит «один» (one), поэтому он стоит только перед исчисляемым в единственном числе. Помнишь, мы говорили: <span class="bad">one bread</span>, <span class="bad">one water</span> сказать нельзя, значит и <span class="bad">a bread</span> нельзя.</p>
+<p><span class="ex">an hour</span> (h не читается), <span class="ex">an SSD</span> (читается «эс-эс-ди», первый звук гласный), <span class="ex">an HTML page</span> (читается «эйч»), <span class="ex">an unusual problem</span><br>
+<span class="ex">a university</span> (читается «юниверсити», первый звук «ю», согласный), <span class="ex">a USB port</span>, <span class="ex">a European company</span></p>
+
+<h4>3. the: конкретный, понятный из ситуации</h4>
+<p>Ставим <b>the</b>, когда собеседник понимает, какой именно предмет мы имеем в виду:</p>
+<ul class="rq">
+<li>мы уже о нём говорили: <span class="ex">I bought a laptop. The laptop is fast.</span></li>
+<li>он один такой: <span class="ex">the internet, the CPU, the sun</span></li>
+<li>превосходная степень: <span class="ex">the fastest way, the best option</span></li>
+<li>мы уточняем, какой именно: <span class="ex">the water in this glass, the information that you sent me</span></li>
+</ul>
+<p><b>Без артикля</b> = «вообще, в целом»: <span class="ex">I like water.</span> (воду вообще) и <span class="ex">The water in this glass is cold.</span> (именно эту воду). <span class="ex">Laptops are expensive.</span> (ноутбуки вообще).</p>
+
+<h4>4. Как посчитать неисчисляемое: берём «порцию»</h4>
+<p>Хлеб мы не считаем, но считаем буханки и ломтики. Поэтому в английском нужна «мерка» + of:</p>
+<ul class="rq">
+<li><span class="ex">a loaf of bread</span> (буханка), <span class="ex">a slice of bread</span> (ломтик), <span class="ex">two loaves of bread</span></li>
+<li><span class="ex">a glass of water</span>, <span class="ex">a cup of tea / coffee</span>, <span class="ex">three cups of coffee</span></li>
+<li><span class="ex">a piece of advice / information / software / equipment / news</span></li>
+</ul>
+<p>Неисчисляемые в английском, хотя по-русски мы считаем или говорим во множественном числе: <b>information, advice, software, hardware, equipment, storage, memory, feedback, research, news, money, furniture, homework</b>. Не говорим: <span class="bad">an advice</span>, <span class="bad">informations</span>, <span class="bad">a useful information</span>. Говорим: <span class="ex">some advice</span>, <span class="ex">useful information</span>.</p>
+<p><b>Парные предметы</b> (как по-русски «ножницы»): scissors, trousers, glasses, headphones, shoes. Одно число, пара: <span class="ex">a pair of scissors</span>, <span class="ex">two pairs of shoes</span>. Нельзя: <span class="bad">a scissors</span>.</p>
+
+<h4>5. how much или how many</h4>
+<p><b>How many</b> + исчисляемое во мн. числе: <span class="ex">How many USB ports does it have?</span><br>
+<b>How much</b> + неисчисляемое: <span class="ex">How much RAM / storage / money do you need?</span><br>
+Деньги (<i>money</i>) неисчисляемые, поэтому <span class="ex">How much does it cost?</span> А вот евро, фунты, доллары мы можем посчитать: <span class="ex">How many euros did you spend?</span> И помни: <span class="ex">does it cost</span> (после does глагол без -s, только один s).</p>
+
+<h4>6. Число + существительное перед существительным</h4>
+<p>Когда «два года» стоит перед существительным, это прилагательное: оно без -s, через дефис и с a. <span class="ex">a two-year warranty</span>, <span class="ex">a ten-minute break</span>, <span class="ex">a 16-core processor</span>. Но когда «два года» отдельно: <span class="ex">The warranty is two years.</span> / <span class="ex">It lasts two years.</span></p>
+</div>
+
+<div id="app"></div>
+<h2>// H. Writing: at the computer shop</h2>
+<div class="w">
+<p class="tip">Write a dialogue between a customer and a sales assistant in a computer shop. 12 to 14 lines, all of it your own work, without a translator. Julia reads it and gives feedback.</p>
+<p class="tip" style="margin-bottom:2px">Your dialogue must include:</p>
+<ul class="rq">
+<li>1. A greeting and an offer of help (Good morning, do you need any help?), and what the customer is looking for.</li>
+<li>2. One question with <b>How much</b> and one with <b>How many</b>.</li>
+<li>3. <b>a two-year warranty</b> (with a hyphen!) and one container phrase: <b>a piece of advice / information / software</b> or <b>a pair of headphones</b>.</li>
+<li>4. A comparison of two computers: <b>twice as expensive as the other one</b> or <b>the same as</b>.</li>
+<li>5. One passive sentence (for example: is configured, is included, is made).</li>
+<li>6. <b>specialize in</b> once, and <b>at a lower price</b> once.</li>
+<li>7. At least six articles (a / an / the). One <b>the</b> must be for something you mentioned before with a / an. At least two uncountable words without an article (information, storage, software, advice...).</li>
+</ul>
+<p class="tip">Do not write: advices, informations, softwares, an advice. Check at the end: look at every a / an / the and ask yourself three questions. Is it countable? Is it singular? Does the other person know which one?</p>
+<textarea class="wr" id="wr" rows="12" aria-label="dialogue" placeholder="Customer: Good morning. I'm looking for..."></textarea>
+<span class="sc" id="wc">0 words</span>
+</div>
+<h2>// Send to Julia</h2>
+<div class="w" id="send">
+<p class="tip">Fill in the gaps above, then press Send. Julia gets your score, errors, time spent, your writing and a summary of your mistakes by email, and writes feedback. Note: Julia is also told when you open this page.</p>
+<label class="hint" for="who">Your name</label><br>
+<input class="g" id="who" value="Vadim" style="width:14em" autocomplete="off">
+<div><button class="b" id="go">Send to Julia</button><span class="sc" id="st"></span></div>
+<pre id="rep" style="display:none;white-space:pre-wrap;margin:12px 0 0;font:.85rem/1.5 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px"></pre>
+<div id="fb" style="display:none">
+<p class="tip" style="margin-top:12px">If sending did not work, use one of these. The text below has all your answers.</p>
+<textarea id="txt" readonly rows="10" style="width:100%;font:.85rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea>
+<div><button class="b" id="cp">Copy text</button><a class="b" id="wa" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">WhatsApp</a><a class="b" id="ml" style="text-decoration:none;display:inline-block">Email (uulia@hotmail.com)</a></div>
+</div>
+</div>
+</main>
+<script>
+const AAT=["a","an","the","no article"];
+const S=[
+{t:"A. a or an? Listen to the sound",tip:"Not the letter, the sound. An SSD (es-es-di), an hour (h is silent), a university (yu-), a USB port (yu-).",
+ i:[
+ ["I need "," SSD with more storage.",["an"],"",["a","an"]],
+ ["She bought "," USB cable for the new laptop.",["a"],"",["a","an"]],
+ ["It takes "," hour to restore the backup.",["an"],"",["a","an"]],
+ ["We saw "," HTML page with an error on it.",["an"],"",["a","an"]],
+ ["He works for "," European company.",["a"],"",["a","an"]]]},
+{t:"B. Countable or uncountable?",tip:"Can you say one, two, three? Then it is countable. Remember: information, advice, software and storage are uncountable in English, even if they are not in Russian.",
+ i:[
+ ["The word 'software' is "," .",["uncountable"],"",["countable","uncountable"]],
+ ["The word 'router' is "," .",["countable"],"",["countable","uncountable"]],
+ ["The word 'advice' is "," .",["uncountable"],"",["countable","uncountable"]],
+ ["The word 'password' is "," .",["countable"],"",["countable","uncountable"]],
+ ["The word 'information' is "," .",["uncountable"],"",["countable","uncountable"]],
+ ["The word 'feature' is "," .",["countable"],"",["countable","uncountable"]]]},
+{t:"C. Count the uncountable: a ... of",tip:"Type one word. Loaf, slice, piece, glass, cup, pair. Mind the plural: one pair, two pairs; one loaf, two loaves.",
+ i:[
+ ["I'd like a "," of water, please.",["glass","bottle","cup"],"(for water)"],
+ ["He bought a "," of bread at the bakery.",["loaf"],"(a whole bread)"],
+ ["I ate two "," of bread with my soup.",["slices","pieces"],"(small parts, plural)"],
+ ["Can I borrow a "," of scissors?",["pair"],""],
+ ["I bought two "," of shoes yesterday.",["pairs"],"(plural)"],
+ ["Let me give you a "," of advice.",["piece"],""],
+ ["I drink three "," of coffee every day.",["cups","mugs"],"(plural)"]]},
+{t:"D. a, an, the or no article?",tip:"Choose 'no article' when the noun is plural or uncountable and you speak in general. Use 'the' when it is known: mentioned before, one of a kind, or limited by who/that/of.",
+ i:[
+ ["I bought a laptop and a tablet. In my opinion, "," laptop is much better.",["the"],"",AAT],
+ ["I like "," coffee, but I never drink it in the evening.",["no article"],"",AAT],
+ ["Can you pass me "," coffee that is on your desk?",["the"],"",AAT],
+ ["My sister works as "," project manager.",["a"],"",AAT],
+ ["Big companies collect "," information about their users.",["no article"],"",AAT],
+ ["I read "," information that you sent me. It was very useful.",["the"],"",AAT],
+ ["He gave me "," good advice about my career.",["no article"],"",AAT],
+ ["I use "," internet every day for work.",["the"],"",AAT],
+ ["Julia teaches me English twice "," week.",["a"],"",AAT]]},
+{t:"E. Which sentence is correct?",tip:"Three sentences, only one is correct. Think about the rule: countable? uncountable? a / an? -s?",
+ i:[
+ ["","",["I need advice about my career."],"",["I need an advice about my career.","I need advice about my career.","I need some advices about my career."]],
+ ["","",["The software is very expensive."],"",["The software are very expensive.","The softwares is very expensive.","The software is very expensive."]],
+ ["","",["How much money do you need?"],"",["How many money do you need?","How much moneys do you need?","How much money do you need?"]],
+ ["","",["I have a two-year warranty."],"",["I have a two-years warranty.","I have two-year warranty.","I have a two-year warranty."]],
+ ["","",["Can I have a pair of scissors, please?"],"",["Can I have a scissors, please?","Can I have one scissor, please?","Can I have a pair of scissors, please?"]],
+ ["","",["She gave us useful information."],"",["She gave us a useful information.","She gave us an useful information.","She gave us useful information."]]]},
+{t:"F. How much or how many?",tip:"How many + countable plural. How much + uncountable. Money is uncountable, but euros you can count.",
+ i:[
+ ["How "," does this laptop cost?",["much"],"",["much","many"]],
+ ["How "," USB ports does it have?",["many"],"",["much","many"]],
+ ["How "," RAM do you need for video editing?",["much"],"",["much","many"]],
+ ["How "," slices of bread did you eat?",["many"],"",["much","many"]],
+ ["How "," euros did you spend on the new PC?",["many"],"",["much","many"]]]},
+{t:"G. Other mistakes from our lesson",tip:"Recommend that you buy. Explain to me. Specialize in. At a lower price. The other one. Passive: was / is / are + third form. Type one word (two for the passive).",
+ i:[
+ ["I would recommend that you "," this computer.",["buy"],"(buy)"],
+ ["Please explain "," me how a router works.",["to"],""],
+ ["This PC is twice as expensive as "," other one.",["the"],""],
+ ["A stylus is used "," write or draw on a touch screen.",["to"],""],
+ ["This graphics card specializes "," rendering images.",["in"],""],
+ ["You can buy it "," a lower price online.",["at"],""],
+ ["The results "," back to the RAM by the CPU.",["are sent"],"(send, passive)"]]}
+];
+let n=0;
+document.getElementById("app").innerHTML=S.map(s=>`<h2>// ${s.t}</h2><div class="w"><p class="tip">${s.tip}</p>`+s.i.map(i=>{n++;return `<div class="r"><span class="n">${n}</span>${i[0]}${i[4]?`<select class="g" data-a="${i[2].join("|")}" aria-label="gap ${n}"><option value="">?</option>${i[4].map(o=>`<option value="${o}">${o}</option>`).join("")}</select>`:`<input class="g" data-a="${i[2].join("|")}" aria-label="gap ${n}" autocomplete="off">`} ${i[1]} <span class="hint">${i[3]}</span></div>`}).join("")+`<button class="b" data-do="chk">Run check</button><button class="b" data-do="key">Reveal answers</button> <span class="sc"></span></div>`).join("");
+function enh(root){
+ root.querySelectorAll("select").forEach(s=>{
+  if(s.dataset.enh)return;s.dataset.enh="1";
+  const box=document.createElement("span");box.className="ch";
+  const opts=[...s.options].filter(o=>o.value!=="");
+  if(opts.some(o=>o.text.length>28))box.classList.add("long");
+  const bs=[];
+  const sync=()=>{bs.forEach(([b,o])=>{const on=s.value===o.value;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});box.classList.toggle("ok",s.classList.contains("ok"));box.classList.toggle("no",s.classList.contains("no"))};
+  opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o.text;b.addEventListener("click",()=>{s.value=s.value===o.value?"":o.value;s.dispatchEvent(new Event("change",{bubbles:true}));sync()});box.appendChild(b);bs.push([b,o])});
+  new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:["class"]});
+  s.style.display="none";s.after(box);sync();
+ });
+}
+enh(document.getElementById("app"));
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+const TO="uulia@hotmail.com",EP="https://formsubmit.co/ajax/"+TO;
+const $=id=>document.getElementById(id);
+function post(o){return fetch(EP,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(j.success===false||j.success==="false")throw 0})}
+let revealed=0,last=Date.now(),active=0;const t0=Date.now();
+["input","click","keydown","change"].forEach(ev=>document.addEventListener(ev,()=>{last=Date.now()}));
+setInterval(()=>{if(!document.hidden&&Date.now()-last<60000)active++},1000);
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function sentence(r,v){let s="";r.childNodes.forEach(c=>{if(c.nodeType===1&&c.matches("input.g,select.g"))s+=v;else if(!(c.nodeType===1&&c.matches(".n,.hint,.ch")))s+=c.textContent});return s.replace(/\s+/g," ").trim()}
+function collect(){
+ const name=$("who").value.trim()||"Vadim";
+ let ok=0,wrong=0,blank=0,rev=0,fixed=0,tot=0;const topics=[],mist=[],fix=[];
+ document.querySelectorAll("#app h2").forEach(h=>{
+  const t=h.textContent.replace(/^\/\/\s*/,"").trim();let tk=0,tt=0;
+  h.nextElementSibling.querySelectorAll(".r").forEach(r=>{
+   const c=r.querySelector("input.g,select.g"),ans=c.dataset.a.split("|"),v=c.value.trim(),num=r.querySelector(".n").textContent;
+   const right=ans.map(norm).includes(norm(v));tot++;tt++;
+   if(c.dataset.rev){rev++;mist.push("#"+num+" "+sentence(r,"___")+"\n   revealed the answer without trying: "+ans[0])}
+   else if(!v){blank++;mist.push("#"+num+" "+sentence(r,"___")+"\n   left blank. Correct: "+ans[0])}
+   else if(right){ok++;tk++;if(c.dataset.fw){fixed++;fix.push("#"+num+" first wrote \""+c.dataset.fw+"\", then corrected to \""+v+"\"")}}
+   else{wrong++;mist.push("#"+num+" "+sentence(r,"___")+"\n   wrote: "+v+" | correct: "+ans[0])}
+  });
+  topics.push([t,tk,tt]);
+ });
+ const pct=Math.round(100*ok/tot),time=mmss(active),weak=topics.filter(x=>x[1]<x[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
+ const wv=$("wr").value.trim(),wn=wv?wv.split(/\s+/).length:0,sn=wv?(wv.match(/[.!?]+(\s|$)/g)||[]).length||1:0,wrt=["WRITING: dialogue, at the computer shop ("+wn+" words, "+sn+" sentences)",wv||"(not written)",""];
+ const text=["HOMEWORK 12 REPORT: Unit 4, Lesson 12","Student: "+name,"Sent: "+new Date().toLocaleString("en-GB"),"",
+ "SCORE: "+ok+"/"+tot+" ("+pct+"%)",
+ "Correct: "+ok+" | Errors: "+wrong+" | Left blank: "+blank+" | Answer revealed: "+rev,
+ "Corrected after Run check: "+fixed,
+ "Time spent (active): "+time+" | Page open: "+mmss(Math.round((Date.now()-t0)/1000)),
+ "Reveal answers pressed: "+revealed+" time(s)","",
+ "BY TOPIC",...topics.map(x=>x[0]+": "+x[1]+"/"+x[2]),"",
+ "MISTAKES TO REVIEW ("+mist.length+")",...(mist.length?mist:["None. Well done!"]),"",
+ ...(fix.length?["SELF-CORRECTED",...fix,""]:[]),
+ ...wrt,
+ "SUMMARY: "+(weak.length?"needs most work on "+weak.slice(0,3).map(x=>x[0]+" ("+x[1]+"/"+x[2]+")").join("; ")+".":"all topics correct.")].join("\n");
+ return {name,ok,wrong,blank,rev,tot,pct,fixed,time,text,wv};
+}
+try{if(!sessionStorage.getItem("hw-ping-u3l11h11")){sessionStorage.setItem("hw-ping-u3l11h11","1");
+ post({_subject:"Vadim opened the homework page",message:"Opened: Unit 4, Lesson 12 homework 12",_captcha:"false"}).catch(()=>{});}}catch(e){}
+$("go").addEventListener("click",()=>{
+ const d=collect();$("st").textContent=" Sending…";$("rep").style.display="block";$("rep").textContent=d.text;
+ post({_subject:"Homework 12, Unit 4, Lesson 12 – "+d.name+" ("+d.ok+"/"+d.tot+", "+d.time+")",name:d.name,score:d.ok+"/"+d.tot,correct:d.ok,errors:d.wrong,blank:d.blank,revealed:d.rev,time_spent:d.time,writing:d.wv,message:d.text,_captcha:"false"})
+ .then(()=>{$("st").textContent=" Sent! Julia will send feedback."})
+ .catch(()=>{$("st").textContent=" Could not send. Use the options below.";
+  $("fb").style.display="block";$("txt").value=d.text;
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(d.text);
+  $("ml").href="mailto:"+TO+"?subject="+encodeURIComponent("Homework 12, Unit 4, Lesson 12 – "+d.name)+"&body="+encodeURIComponent(d.text)});
+});
+$("cp").addEventListener("click",()=>{const t=$("txt");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}$("cp").textContent="Copied!"});
+["input","change"].forEach(ev=>document.getElementById("app").addEventListener(ev,e=>{if(e.target.dataset)delete e.target.dataset.rev}));
+$("wr").addEventListener("input",()=>{const v=$("wr").value.trim();$("wc").textContent=(v?v.split(/\s+/).length:0)+" words, "+(v?(v.match(/[.!?]+(\s|$)/g)||[]).length||1:0)+" sentences"});
+document.getElementById("app").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-do]");if(!b)return;
+ const a=b.dataset.do,w=b.closest(".w"),f=[...w.querySelectorAll("input.g,select.g")];let ok=0;
+ if(a==="key")revealed++;
+ f.forEach(x=>{const ans=x.dataset.a.split("|").map(norm);
+  if(a==="key"){if(!ans.includes(norm(x.value)))x.dataset.rev="1";x.value=x.dataset.a.split("|")[0]}
+  const right=ans.includes(norm(x.value));
+  if(a==="chk"&&x.value.trim()!==""&&!right&&!x.dataset.fw)x.dataset.fw=x.value.trim();
+  if(a==="key"||x.value!==""){x.classList.toggle("ok",right);x.classList.toggle("no",!right)}
+  if(right)ok++});
+ w.querySelector(".sc").textContent=ok+" / "+f.length;
+});
+</script>
+</body>
+</html>
