@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5: Type, click and talk!</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1621;--card:#16212e;--ink:#dbe4ee;--mut:#8a9bb0;--acc:#5ad1e6;--amb:#f4b860;--line:#26364a;--ok:#7bd88f;--no:#ff7b72;--mono:"JetBrains Mono","SF Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:880px;margin:auto;padding:30px 20px 0}
+h1,h2,h4{font-family:var(--mono);font-weight:600}
+h1{font-size:1.7rem;margin:0 0 18px}
+h1:before{content:"> ";color:var(--acc)}
+h2{font-size:1.15rem;color:var(--amb);margin:22px 0 4px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:.95rem var(--mono);color:var(--mut);background:transparent;border:1px solid transparent;border-bottom:0;padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card);color:var(--acc);border-color:var(--line);box-shadow:inset 0 2px 0 var(--acc)}
+main{max-width:880px;margin:auto;padding:0 20px 60px}
+.aim{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:8px;padding:10px 16px;margin:12px 0}
+.aim b{font-family:var(--mono);color:var(--amb)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.stage>summary{padding:13px 16px;cursor:pointer;font-weight:600;display:flex;gap:10px;justify-content:space-between;list-style:none;flex-wrap:wrap}
+.stage>summary::-webkit-details-marker{display:none}
+.stage>summary:before{content:"▸";color:var(--acc);margin-right:8px}
+.stage[open]>summary:before{content:"▾"}
+.stage>summary span:nth-child(1){flex:1 1 260px}
+.min{font:.85rem var(--mono);color:var(--mut)}
+.sk{font:.8rem var(--mono);color:var(--bg);background:var(--acc);border-radius:10px;padding:0 9px;margin-right:6px}
+.in{padding:0 16px 16px}
+.w{border-top:1px dashed var(--line);padding:12px 0}
+.w h4{margin:0 0 6px;font-size:.95rem;color:var(--acc)}
+.w ul{margin:0;padding-left:20px}
+.w li{margin:3px 0}
+.r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;flex-wrap:wrap}
+.r>span{flex:1 1 280px}
+input.g{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%;width:10em}
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;padding:3px;border:1px solid transparent;border-radius:8px}
+.cb{font:.85rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+.cb:hover{border-color:var(--acc)}
+.cb.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.ok{border-color:var(--ok)!important;background:#16301f!important}
+.no{border-color:var(--no)!important;background:#3a1b1d!important}
+button.b{font:.85rem var(--mono);border:1px solid var(--acc);color:var(--acc);background:transparent;padding:5px 12px;border-radius:6px;cursor:pointer;margin:8px 8px 0 0}
+button.b:hover{background:var(--acc);color:var(--bg)}
+button.sm{margin:0 6px 0 0;padding:2px 8px}
+.ans{display:none;color:var(--ok);font-size:.93rem;margin-top:3px}
+.open .ans{display:block}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.bank b{font:.85rem var(--mono);color:var(--amb);border:1px solid var(--amb);border-radius:14px;padding:2px 10px;font-weight:400;cursor:pointer}
+.bank b:hover{background:var(--amb);color:var(--bg)}
+.ex code{color:var(--amb);font-family:var(--mono)}
+.vt{padding:4px 0}
+.vt b{color:var(--amb)}
+.sc,.note{color:var(--mut);font:.85rem var(--mono)}
+.note{margin:0 0 8px}
+.txt{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.pics figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0a111a}
+.pics figcaption{font:.85rem var(--mono);color:var(--acc);padding:4px 10px}
+svg.d{display:block;width:100%;height:auto;background:#0a111a;border:1px solid var(--line);border-radius:8px}
+.pics svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.ad{background:#0a111a;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:8px 16px;max-width:460px}
+.ad h4{font-size:1.05rem;color:var(--amb)}
+.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem}
+.tb th,.tb td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.tb th{color:var(--amb);font-family:var(--mono);font-weight:600}
+.qbox{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:8px;padding:14px 16px;font-size:1.05rem;min-height:72px;margin:6px 0}.pkw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Unit 5: Type, click and talk!</h1>
+<p style="margin:-8px 0 14px"><a href="index.html" style="color:var(--acc);font:.9rem var(--mono)">&lt; back to contents</a></p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-l="1">lesson_01</button>
+<button class="tab" role="tab" data-l="2">lesson_02</button>
+<button class="tab" role="tab" data-l="3">lesson_03</button>
+<button class="tab" role="tab" data-l="4">lesson_04</button>
+</div>
+</header>
+<main id="app"></main>
+<script>
+/* ---------- pronunciation (British English voice of the browser) ---------- */
+const SP={CPU:"C P U",SSD:"S S D",GPU:"G P U",PDA:"P D A",USB:"U S B","USB port":"U S B port","USB ports":"U S B ports","USB-C":"U S B C",RAM:"ram","DVD drive":"D V D drive",PC:"P C","desktop PC":"desktop P C","tablet PC":"tablet P C"};
+let voices=[];
+if("speechSynthesis" in window){const lv=()=>{voices=speechSynthesis.getVoices()};lv();speechSynthesis.onvoiceschanged=lv}
+function spk(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(SP[t]||t);u.lang="en-GB";const v=voices.find(x=>/^en[-_]GB$/i.test(x.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}
+const spb=t=>`<button type="button" class="b sm" data-s="${t}" aria-label="Listen: ${t}">🔊</button>`;
+const bank=a=>`<div class="bank">${a.map(x=>`<b data-s="${x}" role="button" tabindex="0" title="Click to hear it">🔊 ${x}</b>`).join("")}</div>`;
+const terms=a=>`<div class="ex">${a.map(t=>`<div class="vt">${spb(t[0])}<b>${t[1]||t[0]}</b>: ${t[2]} <i>Example: ${t[3]}</i></div>`).join("")}</div>`;
+/* ---------- pictures ---------- */
+Object.assign(SP,{"USB-C":"U S B C",USB:"U S B"});
+const tx=(x,y,t,c,s,a)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" font-size="${s||12}" fill="${c||"#dbe4ee"}">${t}</text>`;
+const keys=(x,y,c,r,w,h,g,f)=>{let o="";for(let i=0;i<r;i++)for(let j=0;j<c;j++)o+=`<rect x="${x+j*(w+g)}" y="${y+i*(h+g)}" width="${w}" height="${h}" rx="2" fill="${f||"#c9d6e6"}"/>`;return o};
+const DV={
+1:'<rect x="30" y="10" width="100" height="62" rx="4" fill="#26364a" stroke="#8fb3d9" stroke-width="2"/><rect x="36" y="16" width="88" height="50" fill="#7fe0f0"/><rect x="62" y="72" width="36" height="8" fill="#26364a"/><path d="M134 98 L98 46" stroke="#f4b860" stroke-width="5" stroke-linecap="round"/><path d="M134 98 Q152 104 144 108" stroke="#8fb3d9" stroke-width="2" fill="none"/>',
+2:'<rect x="22" y="30" width="116" height="58" rx="28" fill="#c9d6e6"/><circle cx="52" cy="56" r="11" fill="#26364a"/><circle cx="104" cy="68" r="11" fill="#26364a"/><path d="M82 46 v14 M75 53 h14" stroke="#26364a" stroke-width="4"/><circle cx="118" cy="44" r="4" fill="#f4b860"/><circle cx="128" cy="52" r="4" fill="#7bd88f"/><circle cx="108" cy="52" r="4" fill="#5ad1e6"/><circle cx="118" cy="60" r="4" fill="#ff7b72"/>',
+3:'<polygon points="22,68 48,34 138,34 152,68" fill="#8fb3d9"/><rect x="14" y="68" width="144" height="24" rx="3" fill="#c9d6e6"/><rect x="26" y="74" width="40" height="5" fill="#26364a"/>',
+4:'<path d="M80 12 C108 12 116 36 116 62 C116 92 100 100 80 100 C60 100 44 92 44 62 C44 36 52 12 80 12 Z" fill="#c9d6e6"/><path d="M80 12 V48 M44 48 H116" stroke="#26364a" stroke-width="2"/><rect x="76" y="22" width="8" height="16" rx="4" fill="#5ad1e6"/><path d="M80 100 Q80 108 120 106" stroke="#8fb3d9" stroke-width="2" fill="none"/>',
+5:'<rect x="10" y="30" width="140" height="56" rx="4" fill="#26364a" stroke="#8fb3d9"/>'+keys(15,35,14,4,8,9,1.2),
+6:'<polygon points="22,92 50,32 148,32 120,92" fill="#26364a" stroke="#8fb3d9" stroke-width="2"/><polygon points="40,84 60,42 138,42 118,84" fill="#7fe0f0" opacity=".5"/><path d="M130 14 L96 64" stroke="#f4b860" stroke-width="4" stroke-linecap="round"/>',
+7:'<path d="M30 92 Q22 60 46 44 Q84 30 126 50 Q146 66 138 92 Z" fill="#c9d6e6"/><circle cx="82" cy="50" r="26" fill="#ff7bb0"/><circle cx="74" cy="42" r="7" fill="#ffd0e4" opacity=".7"/>',
+8:'<path d="M42 70 V50 Q42 16 80 16 Q118 16 118 50 V70" stroke="#c9d6e6" stroke-width="5" fill="none"/><rect x="34" y="58" width="16" height="28" rx="6" fill="#8fb3d9"/><rect x="110" y="58" width="16" height="28" rx="6" fill="#8fb3d9"/><path d="M42 84 Q44 100 66 98" stroke="#c9d6e6" stroke-width="3" fill="none"/><circle cx="72" cy="98" r="6" fill="#f4b860"/>',
+a:'<path d="M70 14 H112 L120 34 H70 Z" fill="#c9d6e6"/><rect x="86" y="30" width="22" height="58" rx="4" fill="#8fb3d9"/><rect x="82" y="86" width="30" height="14" rx="3" fill="#26364a"/><path d="M40 28 H66" stroke="#ff7b72" stroke-width="3"/>',
+b:'<rect x="18" y="20" width="124" height="70" rx="6" fill="#26364a" stroke="#8fb3d9"/><rect x="38" y="30" width="84" height="38" rx="4" fill="#0e1621" stroke="#5ad1e6"/><rect x="40" y="76" width="36" height="8" rx="2" fill="#8fb3d9"/><rect x="84" y="76" width="36" height="8" rx="2" fill="#8fb3d9"/>',
+c:'<ellipse cx="80" cy="96" rx="36" ry="8" fill="#26364a"/><rect x="72" y="70" width="16" height="28" fill="#26364a"/><circle cx="80" cy="46" r="32" fill="#c9d6e6"/><circle cx="80" cy="46" r="17" fill="#0e1621" stroke="#5ad1e6" stroke-width="3"/><circle cx="80" cy="46" r="6" fill="#5ad1e6"/>',
+d:'<rect x="28" y="14" width="104" height="84" rx="8" fill="#26364a" stroke="#8fb3d9" stroke-width="2"/><rect x="36" y="22" width="88" height="68" fill="#16301f"/><path d="M40 70 L70 50 L90 62 L120 34 M60 90 V44 M100 90 V56" stroke="#7bd88f" stroke-width="2" fill="none"/><circle cx="88" cy="58" r="4" fill="#f4b860"/>'};
+const PICS8=`<div class="pics">${[1,2,3,4,5,6,7,8].map(k=>`<figure><svg viewBox="0 0 160 110" role="img" aria-label="Picture ${k}"><rect width="160" height="110" fill="#13263a"/>${DV[k]}</svg><figcaption>${k}</figcaption></figure>`).join("")}</div>`;
+const PICS4=`<div class="pics">${[["a","Bar code reader"],["b","Touchpad on a portable PC"],["c","Webcam"],["d","Touch screen"]].map(p=>`<figure><svg viewBox="0 0 160 110" role="img" aria-label="${p[1]}"><rect width="160" height="110" fill="#13263a"/>${DV[p[0]]}</svg><figcaption>${p[1]}</figcaption></figure>`).join("")}</div>`;
+const mk=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#f4b860"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#0e1621">${n}</text>`;
+const hl=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="#f4b860" stroke-width="2" stroke-dasharray="5 3"/>`;
+const KB=`<svg class="d" viewBox="0 0 620 220" role="img" aria-label="A standard keyboard with five groups of keys marked a to e">
+<rect x="5" y="5" width="610" height="205" rx="8" fill="#26364a" stroke="#8fb3d9"/>
+${keys(20,18,13,1,27,14,3.5)}${keys(20,44,14,4,24,22,3)}${keys(20,148,1,1,40,22,3)}<rect x="105" y="148" width="180" height="22" rx="2" fill="#c9d6e6"/>
+${keys(412,44,3,2,22,22,3)}<rect x="437" y="122" width="22" height="22" rx="2" fill="#c9d6e6"/>${keys(412,148,3,1,22,22,3)}${keys(505,44,4,5,20,22,3)}
+${hl(14,14,430,23)}${hl(14,40,392,112)}${hl(407,118,80,56)}${hl(500,40,94,134)}${hl(15,144,50,30)}
+${mk("a",210,100)}${mk("b",230,27)}${mk("c",550,108)}${mk("d",447,190)}${mk("e",40,192)}</svg>`;
+/* ---------- builders ---------- */
+const say=(title,items,how)=>({k:"say",title,items,how});
+const sel=(title,opts,items,how)=>({k:"sel",title,opts,items,how});
+const gap=(title,items,bank,how)=>({k:"gap",title,items,bank,how});
+const open=(title,items,how)=>({k:"open",title,items,how});
+const raw=html=>({k:"raw",html});
+const cards=(title,items,sec,how)=>({k:"cards",title,items,sec,how});
+const pick=(title,items,max,how)=>({k:"pick",title,items,max,how});
+const KEY="Teacher: check with the audio";
+const AUD='<p class="note">Play the audio for this listening. (No audio is attached in this file.)</p>';
+const INT=(items)=>({t:"Interview rapid-fire",m:5,s:["Speaking"],w:[cards("Draw a card and answer in 40 seconds",items,40,"How to run it: Vadim presses Next card and answers. Start the timer. Teacher asks ONE follow-up (Why? Can you give an example? What would change your mind?). Then Vadim draws the next card. Do at least four cards.")]});
+const WRAP=(m,txt)=>({t:"Wrap-up and delayed error correction",m:m,s:["Speaking"],w:[say("Review the aim",[txt,"Teacher: read out two or three of Vadim’s sentences from today with small mistakes. He corrects them aloud."])]});
+const KEYS8=["space bar","return/enter","Ctrl","backspace","shift","Caps Lock","tab","arrow keys"];
+const L={
+1:{t:"Lesson 1: Interacting with your computer",aim:"name and describe input devices, understand a technician describing three devices, complete extracts from a listening, and explain how to do a task without a mouse.",s:[
+{t:"Warm-up: hands-off challenge",m:8,s:["Speaking"],w:[cards("Draw a card and explain in 60 seconds",["Your mouse has just died. Explain step by step how to copy a file onto a USB stick using only the keyboard.","Your hands are full. Explain how you would write and send an email using only your voice.","You are on a train with only a touch screen. Explain how you would edit a long document.","Your game controller is broken. Explain how you would move through a game menu using only the keyboard."],60,"How to run it: Vadim draws a card and speaks for 60 seconds. Teacher writes down every verb he uses (press, click, select, hold…). After the timer, teacher asks: What could go wrong with your method? Then swap: teacher explains a different card and Vadim finds one problem.")]},
+{t:"Read the description of input devices, then label the pictures",m:11,s:["Reading","Vocabulary"],w:[
+raw('<h4>Read the description of input devices and then label the pictures (1–8) with words from the text.</h4><div class="txt"><p><b>Input devices</b> are the pieces of hardware that let us enter information into a computer. The most common ones are the <b>keyboard</b> and the <b>mouse</b>. We can also interact with a computer using a <b>light pen</b>, a <b>scanner</b>, a <b>trackball</b>, a <b>graphics tablet</b>, a <b>game controller</b> or a <b>microphone</b>.</p></div>'+bank(["light pen","scanner","trackball","graphics tablet","game controller","microphone","keyboard","mouse"])+PICS8),
+gap("Label the pictures 1 to 8",[["Picture 1: ",["light pen"]],["Picture 2: ",["game controller"]],["Picture 3: ",["scanner"]],["Picture 4: ",["mouse"]],["Picture 5: ",["keyboard"]],["Picture 6: ",["graphics tablet"]],["Picture 7: ",["trackball"]],["Picture 8: ",["microphone"]]],["light pen","scanner","trackball","graphics tablet","game controller","microphone","keyboard","mouse"],"How to do it: look at the picture. Click the word from the text that matches it. Each word is used once.")]},
+{t:"Modern vocabulary: learn it, then use it",m:9,s:["Vocabulary","Speaking"],w:[
+raw("<p><b>Step 1.</b> Read the new words. Click 🔊 to hear the British pronunciation.</p>"+terms([["stylus","stylus","a pen-shaped tool for writing or drawing on a touch screen.","I take notes with a stylus."],["trackpad","trackpad","the flat surface on a laptop that you touch to move the cursor.","I prefer a mouse to a trackpad."],["gesture","gesture","a movement of your fingers on a screen, such as a swipe or a pinch.","A pinch is a gesture that zooms in."],["haptic feedback","haptic feedback","a small vibration that you feel when you touch a screen or use a controller.","The controller gives haptic feedback."],["fingerprint reader","fingerprint reader","a sensor that reads your finger to unlock a device.","My laptop has a fingerprint reader."],["voice assistant","voice assistant","software that answers your spoken questions and commands.","I ask my voice assistant to set a timer."]])),
+gap("Step 2. Choose the correct word",[["You can take handwritten notes on a tablet with a ",["stylus"],"."],["On a laptop, you can move the cursor with the ",["trackpad"],"."],["A pinch is a ",["gesture"]," that makes a picture bigger."],["The controller vibrates in your hands when you crash: that is ",["haptic feedback"],"."],["Instead of typing a password, I unlock my laptop with a ",["fingerprint reader"],"."],["I ask my ",["voice assistant"]," to play music while my hands are busy."]],["stylus","trackpad","gesture","haptic feedback","fingerprint reader","voice assistant"],"How to do it: read each sentence. Click the word that fits. Each word is used once."),
+say("Step 3. Speak",["Which of these six do you use every week? Which would you never use? Explain why."])]},
+{t:"Listening 2A",m:5,s:["Listening"],w:[raw(AUD+'<h4>Listen to a computer technician describing three input devices. Write which devices he’s talking about.</h4><p>1 ________________ &nbsp; 2 ________________ &nbsp; 3 ________________</p><p class="note">Teacher: check with the audio.</p>')]},
+{t:"Listening 2B",m:8,s:["Listening"],w:[raw(AUD+'<h4>Listen again and complete these extracts.</h4><div class="txt"><p>1 This device is __________ enter information into the computer.</p><p>2 … it may also __________ function keys and editing keys __________ special purposes.</p><p>3 This is a device __________ the cursor and selecting items on the screen.</p><p>4 It usually __________ two buttons and a wheel.</p><p>5 … the user __________ activate icons or select items and text.</p><p>6 It __________ detecting light from the computer screen and is used by pointing it directly at the screen display.</p><p>7 It __________ the user __________ answer multiple-choice questions and …</p></div><p class="note">Teacher: check with the audio. The Help box in Lesson 2 has the language of these gaps.</p>')]},
+{t:"Speaking: describe the device",m:7,s:["Speaking"],w:[cards("Draw a card and speak for 40 seconds",["Describe the trackball so well that someone could build one. Give one function and two features.","Describe the graphics tablet to a person who only knows the mouse.","Describe the light pen: why did it disappear, and what replaced it?","Describe the game controller to a manager who has never played a video game.","Describe the microphone: what can go wrong when you use it in a video call?"],40,"How to run it: Vadim draws a card and describes the device. Teacher listens for function (what it is for) and features (what it has). Teacher says one thing missing, and Vadim adds one more sentence.")]},
+INT(["A factory wants to replace every mouse in a control room with touch screens. What problems would you warn them about?","Which input device has changed your own work the most in the last five years, and what did it replace?","A designer has wrist pain. Choose between a trackball, a mouse and a graphics tablet, and explain your reasoning.","Explain to a ten-year-old why a barcode scanner is an input device but a printer is not.","What is the most irritating input method you use every day, and how would you redesign it?","Do keyboards have a future? Argue for the side you disagree with."]),
+WRAP(2,"Can you name eight input devices and describe two of them without using the word device? Say four sentences.")]},
+2:{t:"Lesson 2: Describing functions and features",aim:"describe the function and the features of an input device in four different ways, write a description, and guess a device from its description.",s:[
+{t:"Warm-up: odd one out",m:6,s:["Speaking","Vocabulary"],w:[cards("Draw a card: find the odd one out and give your reason",["keyboard · scanner · printer · microphone","mouse · trackball · touchpad · monitor","webcam · light pen · speaker · game controller","fingerprint reader · headset · projector · trackpad","stylus · graphics tablet · barcode reader · touch screen"],30,"How to run it: there can be more than one correct answer: the reason is what matters. Vadim answers in 30 seconds. Teacher then argues for a different odd one, and Vadim answers in one sentence.")]},
+{t:"Help box: describing functions and features",m:10,s:["Grammar","Vocabulary"],w:[
+raw('<div class="ex"><h4>Describing functions: four ways</h4><ul><li><code>for</code> + gerund: <i>This is a device for controlling the cursor and selecting items on the screen.</i></li><li><code>used to</code> + infinitive: <i>It’s used to control the cursor.</i></li><li>relative pronoun + verb: <i>This is a device which controls the cursor.</i></li><li>relative pronoun + <code>used to</code> + infinitive: <i>This is a device which/that is used to control the cursor.</i></li><li><code>works by</code> + gerund: <i>It works by detecting light from the computer screen.</i></li></ul><h4>Describing features</h4><ul><li>An optical mouse <code>has</code> an optical sensor instead of a ball underneath.</li><li>It usually <code>features</code> two buttons and a wheel.</li><li>You <code>can</code> connect it to a USB port.</li><li>A wireless mouse <code>works/operates</code> without cables.</li><li>It <code>allows</code> the user <code>to</code> answer multiple-choice questions.</li></ul></div>'),
+open("Say it four ways",[["1. A mouse controls the cursor.","It is used to control the cursor. / It is a device for controlling the cursor. / It is a device which controls the cursor. / It is a device which is used to control the cursor."],["2. A scanner copies paper documents into the computer.","A scanner is used to copy paper documents into the computer. / It is a device for copying… / It is a device that copies… / It works by …"],["3. A microphone records your voice.","A microphone is used to record your voice. / It is a device for recording your voice. / It is a device that records your voice."]],"How to do it: say each sentence in at least three of the ways in the Help box. Then click to check.")]},
+{t:"Choose the right word",m:6,s:["Grammar"],w:[gap("Complete the sentences",[["A scanner is used ",["to"]," copy documents into the computer."],["A webcam is a device ",["for"]," recording video."],["A light pen works ",["by"]," detecting light from the screen."],["An optical mouse ",["has"]," an optical sensor instead of a ball."],["It usually ",["features"]," two buttons and a wheel."],["A touch screen ",["allows"]," the user to select items with a finger."],["You ",["can"]," connect it to a USB port."]],["for","to","by","has","features","allows","can"],"How to do it: read each sentence. Click the word that fits. Each word is used once.")]},
+{t:"3A Write a description of the Sony PlayStation 3 controller",m:8,s:["Writing","Speaking"],w:[raw('<h4>Look at the Help box and then use the notes below to write a description of the Sony PlayStation 3 controller.</h4><div class="ex"><p><b>Sony PlayStation 3 controller</b></p><p><b>Functions</b></p><ul><li>control video games</li><li>hold it with both hands, use thumbs to handle directional sticks and face buttons</li></ul><p><b>Features</b></p><ul><li>six-axis sensing system (capable of sensing motion in six directions: up, down, left, right, forwards and backwards)</li><li>wireless controller (Bluetooth)</li><li>USB mini port and cable for wired play and automatic battery charging</li></ul></div>'+'<div class="pics" style="max-width:220px"><figure><svg viewBox="0 0 160 110" role="img" aria-label="Sony PlayStation 3 controller"><rect width="160" height="110" fill="#13263a"/>'+DV[2]+'</svg><figcaption>Game controller</figcaption></figure></div>'),
+open("Model description (check after you write)",[["Read your description aloud, then check:","The Sony PlayStation 3 controller is used to control video games. You hold it with both hands and use your thumbs to handle the directional sticks and the face buttons. It features a six-axis sensing system, which can sense motion in six directions: up, down, left, right, forwards and backwards. It is a wireless controller (Bluetooth), and it also has a USB mini port and a cable for wired play and automatic battery charging."]],"How to do it: write 4 or 5 sentences (5 minutes). Use at least three structures from the Help box. Read aloud. Then click to compare.")]},
+{t:"3B Guess the device",m:10,s:["Speaking"],w:[raw('<h4>In pairs, choose one of these input devices and describe its functions and features. Try to guess which device your partner is describing.</h4>'+PICS4),say("How to run it",["1) Each person secretly chooses one device (1 minute to prepare notes).","2) Vadim describes his device. Teacher guesses after each sentence. Count how many sentences were needed.","3) Swap. The one who needs fewer sentences wins.","4) Rule: use at least one structure from each group of the Help box (for + gerund, used to, which, works by, has/features/allows)."])]},
+{t:"Modern devices: describe in 45 seconds",m:8,s:["Speaking","Vocabulary"],w:[cards("Draw a card: describe it without saying its name",["a smart speaker","a VR controller","a smartwatch","a drawing tablet with a stylus","a fingerprint reader","a game steering wheel"],45,"How to run it: Vadim describes the device without saying its name. He must give one function and two features. Teacher guesses. Then say the same description again in a different way from the Help box.")]},
+{t:"Error detective: spot the mistake aloud",m:4,s:["Grammar","Speaking"],w:[open("Teacher reads each sentence. Vadim hears the mistake and corrects it",[["1. A mouse is used for control the cursor.","A mouse is used to control the cursor. / A mouse is a device for controlling the cursor."],["2. A webcam works by record video.","A webcam works by recording video."],["3. It allows the user select items.","It allows the user to select items."],["4. A scanner is a device who copies pages.","A scanner is a device which/that copies pages."],["5. It is features two buttons.","It features two buttons."],["6. The keyboard have a numeric keypad.","The keyboard has a numeric keypad."]],"How to run it: teacher reads the sentence slowly. Vadim says Stop when he hears the mistake and corrects it. Only then click Show answer.")]},
+INT(["Explain the difference between a function and a feature, using a mouse as your example.","Write a one-sentence description of a webcam for a technical specification. Now write one for a marketing leaflet. How are they different?","A customer says: your game controller feels cheap, but I can’t explain why. Which questions do you ask to find the real problem?","Explain what haptic feedback is and give two jobs where it matters.","Which feature on a modern phone is only marketing, and which is genuinely useful? Defend both opinions.","You must write a user guide for a device that has no manual. Where do you start?"]),
+WRAP(3,"Can you describe one device in four different ways without looking? Say them.")]},
+3:{t:"Lesson 3: The keyboard and mouse actions",aim:"identify the groups of keys and their functions, use mouse and touchpad verbs correctly, and give precise instructions for a task.",s:[
+{t:"Warm-up: shortcut sprint",m:5,s:["Speaking","Vocabulary"],w:[cards("Draw a card: say what it does in 20 seconds and say when you use it",["Ctrl + C and Ctrl + V","Ctrl + Z","Alt + Tab","Ctrl + F","Ctrl + S","Print Screen"],20,"How to run it: Vadim says what the shortcut does and gives one real example from his work. Teacher counts correct answers. If he answers quickly, ask: What is the keyboard shortcut for the opposite action?")]},
+{t:"4A Label the groups of keys",m:8,s:["Reading","Vocabulary"],w:[
+raw('<h4>Label the picture of a standard keyboard with the groups of keys (1–5).</h4><div class="txt"><p><b>1 Cursor control keys</b> include the arrow keys, which move the insertion point up, down, left and right, and keys such as <i>End, Home, Page Up</i> and <i>Page Down</i>, which help you move around a long document.</p><p><b>2 Alphanumeric keys</b> are the letters and numbers, arranged as on a typewriter.</p><p><b>3 Function keys</b> are at the top of the keyboard and can be programmed to do special tasks.</p><p><b>4 Dedicated keys</b> are used to give commands or to make alternative characters, for example the <i>Ctrl</i> key or the <i>Alt</i> key.</p><p><b>5 A numeric keypad</b> appears on the right of the main keyboard. The <i>Num Lock</i> key switches it between numbers and editing keys.</p></div>'+KB),
+gap("Label a to e",[["a: ",["alphanumeric keys"]],["b: ",["function keys"]],["c: ",["numeric keypad"]],["d: ",["cursor control keys"]],["e: ",["dedicated keys"]]],["cursor control keys","alphanumeric keys","function keys","dedicated keys","numeric keypad"],"How to do it: read the five descriptions. Look at the picture. Click the group name for each letter.")]},
+{t:"4B Match the descriptions with the names of the keys",m:7,s:["Vocabulary","Reading"],w:[raw('<p>Click 🔊 to hear the key names.</p>'+bank(KEYS8)),gap("Match the descriptions (1 to 8) with the names of the keys, then find them on your keyboard",[["1. A long key at the bottom of the keyboard. Each time you press it, it adds a blank space: ",["space bar"]],["2. It moves the cursor to the start of a new line. It also confirms commands: ",["return/enter"]],["3. It works with other keys. For example, you press it and C to copy the selected text: ",["Ctrl"]],["4. It deletes the character to the left of the cursor, or any selected text: ",["backspace"]],["5. It makes UPPER CASE characters while you hold it: ",["shift"]],["6. It switches on UPPER CASE letters, but it does not change numbers and symbols: ",["Caps Lock"]],["7. It moves the cursor to the right by a fixed number of spaces: ",["tab"]],["8. They move the cursor around, as an alternative to the mouse: ",["arrow keys"]]],KEYS8,"How to do it: read the description. Click the key. Then find it on your own keyboard.")]},
+{t:"Modern keyboard shortcuts",m:7,s:["Vocabulary","Speaking"],w:[sel("Which shortcut does each job?",["Ctrl + C","Ctrl + V","Ctrl + Z","Alt + Tab","Ctrl + F","Ctrl + S"],[["1. Copy the selected text.",0],["2. Paste the text you copied.",1],["3. Undo the last action.",2],["4. Switch between open windows.",3],["5. Find a word on a page.",4],["6. Save the document.",5]],"How to do it: read the job. Click the shortcut."),say("Speak",["Which shortcut has saved you the most time or caused you the most trouble? Tell the story in 30 seconds."])]},
+{t:"5 Mouse actions",m:8,s:["Reading","Vocabulary"],w:[
+raw('<h4>Complete this text about the mouse with verbs from the box.</h4>'+bank(["click","double-click","drag","grab","select","move","control"])+'<div class="txt"><p>A mouse lets you (1) ________ the cursor and the items on the screen. Doing the same with the arrow keys would take much longer. As you (2) ________ the mouse on your desk, the pointer on the screen moves in the same direction. The pointer can look like an I-beam, an arrow or a pointing hand, depending on what you are doing.</p><p>A mouse has one or more buttons. To place the insertion point or choose a menu option, you just (3) ________ (press and release) the button. The mouse is also used to (4) ________ text and items, for example to highlight text that you want to delete or copy.</p><p>In graphics and design, to move an image you put the pointer on it, press the button and (5) ________ the image to a new place. To change a square into a rectangle, you (6) ________ one corner and stretch it. To open a program or a document, you (7) ________ on its name: you press and release the button twice, quickly.</p></div>'),
+gap("Complete the text",[["(1) ",["control"]],["(2) ",["move"]],["(3) ",["click"]],["(4) ",["select"]],["(5) ",["drag"]],["(6) ",["grab"]],["(7) ",["double-click"]]],["click","double-click","drag","grab","select","move","control"],"How to do it: read the text above. Click the verb that fits each number. Each verb is used once.")]},
+{t:"Touchpad and touch screen gestures",m:5,s:["Vocabulary"],w:[raw("<p>Click 🔊 to hear the words.</p>"+terms([["tap","tap","touch the screen once, quickly.","Tap the icon to open the app."],["swipe","swipe","slide your finger across the screen.","Swipe left to see the next photo."],["pinch","pinch","move two fingers together or apart to zoom.","Pinch to zoom in on the map."],["long press","long press","touch and hold.","Long press an icon to see more options."]])),sel("Which gesture or action is it?",["tap","swipe","pinch","long press","scroll","right-click"],[["1. Touch and hold an icon to see more options.",3],["2. Slide your finger across the screen to change the page.",1],["3. Move two fingers apart to make a picture bigger.",2],["4. Press the right mouse button to open a menu.",5],["5. Move up and down through a long web page.",4],["6. Touch the screen once, quickly.",0]],"How to do it: read the action. Click the word.")]},
+{t:"Instruction game: be the computer",m:10,s:["Speaking"],w:[cards("Draw a card and give instructions for 90 seconds",["Tell me exactly how to copy a paragraph from a web page and paste it into an email.","Tell me exactly how to rename a file on the desktop. No pointing, only words.","Tell me exactly how to take a screenshot and send it to a colleague.","Tell me exactly how to drag a file into a folder, and how to undo it if I make a mistake.","Tell me exactly how to open a document, find the word ‘budget’ and replace it with ‘plan’."],90,"How to run it: teacher shares the screen and acts as the computer. She does ONLY what Vadim says, literally (if he says click, she clicks where the pointer is). Vadim must use the verbs from today: select, click, double-click, drag, press, hold, release. Count how many steps he needs. Then swap or repeat with a better, shorter method.")]},
+INT(["Teach me three keyboard shortcuts that would save a manager one hour a week. Explain why each one is useful.","How would you train fifty employees to stop using the mouse for tasks that the keyboard does faster?","A password manager types your passwords for you. What are the security benefits and the risks of that for a company?","You notice that a colleague double-clicks on everything. What is happening, and how do you explain the difference between a click and a double-click kindly?","Describe a time when one tiny input mistake, a typo, a wrong key or a wrong click, caused a big problem.","What is the most dangerous key on a keyboard in an IT job, and why?"]),
+WRAP(2,"Can you say the five groups of keys and give three mouse verbs with an example each? Say them.")]},
+4:{t:"Lesson 4: Speech recognition systems",aim:"listen to an expert on voice input, give your opinion on speech recognition, read about voice technology today, and answer demanding job interview questions.",s:[
+{t:"Warm-up: two truths and a lie",m:5,s:["Speaking","Vocabulary"],w:[cards("Draw a card: find the false sentence and correct it in a full sentence",["1) A microphone is an input device. / 2) A webcam is an input device. / 3) A speaker is an input device.","1) A keyboard is an input device. / 2) A graphics tablet is an input device. / 3) A scanner is an output device.","1) A touch screen can be both an input and an output device. / 2) Speech recognition turns spoken words into text. / 3) Speech recognition software never needs training.","1) A trackball stays in one place while you roll the ball. / 2) A light pen is pointed at the screen to select items. / 3) The mouse wheel is used to type letters."],30,"How to run it: teacher reads the three sentences aloud. Vadim says which is false, corrects it in a full sentence, and gives one reason. Then he writes one new set of three sentences for the teacher.")]},
+{t:"Vocabulary for voice technology",m:7,s:["Vocabulary","Speaking"],w:[
+raw("<p><b>Step 1.</b> Read the words. Click 🔊 to hear the British pronunciation.</p>"+terms([["dictation","dictation","speaking so that software writes your words.","I use dictation to write long emails."],["voice command","voice command","a spoken instruction for a computer.","A voice command can open a program."],["accuracy","accuracy","how correct something is.","The accuracy of the software is very high."],["wake word","wake word","a special word that wakes up a voice assistant.","The assistant listens for the wake word."],["transcription","transcription","a written copy of speech.","The meeting transcription arrives by email."],["background noise","background noise","unwanted sounds around you.","Background noise lowers the accuracy."]])),
+gap("Step 2. Choose the correct word",[["I use ",["dictation"]," to write long emails without typing."],["The assistant only listens after it hears the ",["wake word"],"."],["A good microphone improves the ",["accuracy"]," of the software."],["You can open a program with a spoken ",["voice command"],"."],["The meeting ",["transcription"]," arrived by email.",],["Strong ",["background noise"]," makes recognition worse."]],["dictation","voice command","accuracy","wake word","transcription","background noise"],"How to do it: read each sentence. Click the word that fits. Each word is used once.")]},
+{t:"Listening 6A",m:6,s:["Listening"],w:[raw(AUD+'<h4>Listen to an interview with Anne Simpson, an expert in voice input technologies and tick (✓) the features she mentions.</h4><p>Speech recognition systems:</p><p><label><input type="checkbox"> need a good sound card and a microphone.</label></p><p><label><input type="checkbox"> can take dictation with accuracy.</label></p><p><label><input type="checkbox"> allow you to create and compile a computer program.</label></p><p><label><input type="checkbox"> allow you to execute programs and navigate around menus using voice commands.</label></p><p><label><input type="checkbox"> allow you to surf the Web by speaking.</label></p><p><label><input type="checkbox"> allow you to design graphics.</label></p><p class="note">Teacher: check with the audio.</p>')]},
+{t:"Listening 6B",m:6,s:["Listening"],w:[raw(AUD+'<h4>Listen again and answer these questions.</h4>'),open("Questions",[["1. What do people usually use to communicate with a computer?",KEY],["2. How do you get the best results from speech recognition software?",KEY],["3. What rate of accuracy is possible with the software?",KEY],["4. How can you train the software to be more accurate?",KEY],["5. What kinds of words aren’t in the software’s dictionary?",KEY]],"How to do it: listen. Say your answers. Click to see the note.")]},
+{t:"Read: talking to your computer today",m:8,s:["Reading"],w:[raw('<div class="txt"><p>Ten years ago, talking to a computer was mostly a novelty. Today many people dictate emails, ask voice assistants for directions and use AI tools that write meeting notes automatically. These systems work well when the microphone is good, the room is quiet and the speaker talks clearly, but strong accents, technical words and background noise can still cause mistakes. Many users therefore train their tools by correcting errors and adding special words to the dictionary.</p><p>Voice input also raises questions about privacy. A microphone that listens for a wake word is always switched on, so companies must explain what they record, where they store it and who can listen. For people who cannot use a keyboard because of an injury or a disability, however, voice control can make a computer usable again.</p></div>'),open("Answer",[["1. When do voice systems work best?","When the microphone is good, the room is quiet and the speaker talks clearly."],["2. What can cause mistakes?","Strong accents, technical words and background noise."],["3. How can users improve the accuracy?","They correct errors and add special words to the dictionary."],["4. Why is privacy an issue?","A microphone that listens for a wake word is always on, so people must know what is recorded, where it is stored and who can listen."],["5. Who can benefit the most from voice control, according to the text?","People who cannot use a keyboard because of an injury or a disability."]],"How to do it: find the answer in the text. Answer aloud. Then click to check.")]},
+{t:"6C In groups, discuss these questions",m:8,s:["Speaking"],w:[cards("Draw a card and speak for 60 seconds",["What are the benefits of speech recognition software?","What kind of tasks would you find speech recognition useful for?","Who would benefit most from advances in speech recognition technology?","What is the future of this kind of technology? Do you think it will ever be possible to control your computer using only your thoughts?"],60,"How to run it: Vadim draws a card and speaks for 60 seconds. Teacher takes the opposite position and asks one challenging question (Are you sure? What about privacy? What about people with strong accents?). Vadim answers in two sentences.")]},
+{t:"Writing: voice dictation at work (suggested)",m:4,s:["Writing"],w:[say("Suggested (can be homework)",["Write an email (8 to 10 sentences) to your manager. Suggest using voice dictation for meeting notes in your team. Give two benefits and two risks, and say what you would do about the risks."])]},
+{t:"Mock job interview: three rounds",m:14,s:["Speaking"],w:[
+cards("Round 1: your experience (60 seconds each)",["Tell me about a time a user could not use something you built or configured. How did you find out, and what did you change?","Which input device would you never give to a new employee on their first day, and why?","Describe how you would test whether a voice or touch feature works for different users."],60,"How to run it: teacher plays the interviewer. After each answer ask one probe: What was the result? What did you learn?"),
+cards("Round 2: scenarios (90 seconds each)",["A hospital wants doctors to dictate notes by voice. List three risks and say how you would reduce each one.","Our call centre voice assistant misunderstands customers with strong accents. Walk me through your investigation in the first week.","A client insists that voice commands are always more secure than passwords. How do you respond?"],90,"How to run it: stay in role. Probe: What if the budget is cut by half? What if the client refuses?"),
+cards("Round 3: curveballs (60 seconds each)",["If keyboards disappeared tomorrow, which job in IT would suffer most?","Is it ethical for a company to record everything employees say near their computers if it improves speech recognition? Take a position and defend it.","Describe the perfect input device for a surgeon, a pilot and a programmer. How do they differ?"],60,"How to run it: no preparation time. After the third card, give feedback: two strengths and two things to improve.")]},
+WRAP(2,"Can you describe speech recognition and give one benefit and one risk? Which round of the interview was the hardest?")]}
+};
+/* ---------- engine ---------- */
+const app=document.getElementById("app");
+const choice=(opts,vals,ans)=>`<span class="ch" data-a="${ans}">${opts.map((o,j)=>`<button type="button" class="cb" data-o="${vals[j]}">${o}</button>`).join("")}</span>`;
+function wid(w){
+ if(w.k==="raw")return `<div class="w">${w.html}</div>`;
+ let h=`<div class="w"><h4>${w.title}</h4>`+(w.how?`<p class="note">${w.how}</p>`:"");
+ const btn=`<button class="b" data-do="chk">Run check</button><button class="b" data-do="key">Reveal answers</button> <span class="sc"></span>`;
+ if(w.k==="say")h+="<ul>"+w.items.map(i=>`<li>${i}</li>`).join("")+"</ul>";
+ if(w.k==="sel")h+=w.items.map(i=>`<div class="r"><span>${i[2]?spb(i[2]):""}${i[0]}</span>${choice(w.opts,w.opts.map((_,j)=>j),i[1])}</div>`).join("")+btn;
+ if(w.k==="gap")h+=w.items.map(i=>`<div class="r"><span>${i[0]}${w.bank?choice(w.bank,w.bank,i[1].join("|")):`<input class="g" data-a="${i[1].join("|")}" aria-label="gap" autocomplete="off">`} ${i[2]||""}</span></div>`).join("")+btn;
+ if(w.k==="cards")h+=`<div class="qc" data-q="${encodeURIComponent(JSON.stringify(w.items))}" data-sec="${w.sec||40}"><div class="qbox">Press “Next card”.</div><div><button class="b" data-do="next">Next card</button><button class="b" data-do="tm">Start ${w.sec||40} s timer</button><span class="sc qn"></span> <span class="sc qt" style="font-size:1.1rem;color:var(--amb)"></span></div></div>`;
+ if(w.k==="pick")h+=`<div class="pkw" data-max="${w.max}">`+w.items.map(i=>`<button type="button" class="cb pk">${i}</button>`).join("")+`</div><span class="sc">0 / ${w.max} chosen</span>`;
+ if(w.k==="open")h+=w.items.map(i=>`<div class="r"><span>${i[0]}<div class="ans">${i[1]}</div></span><button class="b sm" data-do="rev">Show answer</button></div>`).join("");
+ return h+"</div>";
+}
+function render(n){
+ const d=L[n];
+ app.innerHTML=`<h2>// ${d.t}</h2><div class="aim"><b>Aim:</b> By the end of the lesson you can ${d.aim}</div>`+d.s.map((s,i)=>`<details class="stage" ${i===0?"open":""}><summary><span>${s.s.map(x=>`<span class="sk">${x}</span>`).join("")}${s.t}</span><span class="min">${s.m} min</span></summary><div class="in">${s.w.map(wid).join("")}</div></details>`).join("");
+}
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+app.addEventListener("click",e=>{
+ const s=e.target.closest("[data-s]");if(s){spk(s.dataset.s);return}
+ const pk=e.target.closest(".pk");
+ if(pk){const w=pk.parentNode;if(!pk.classList.contains("on")&&w.querySelectorAll(".pk.on").length>=+w.dataset.max)return;pk.classList.toggle("on");w.nextElementSibling.textContent=w.querySelectorAll(".pk.on").length+" / "+w.dataset.max+" chosen";return}
+ const nx=e.target.closest("button[data-do=next]");
+ if(nx){const q=nx.closest(".qc"),arr=JSON.parse(decodeURIComponent(q.dataset.q));if(!q._d||!q._d.length){q._d=arr.map((_,i)=>i).sort(()=>Math.random()-.5);q._n=0}const i=q._d.pop();q._n++;q.querySelector(".qbox").textContent=arr[i];q.querySelector(".qn").textContent=q._n+" / "+arr.length;clearInterval(window._tm);q.querySelector(".qt").textContent="";return}
+ const tm=e.target.closest("button[data-do=tm]");
+ if(tm){const q=tm.closest(".qc"),el=q.querySelector(".qt");let t=+q.dataset.sec;clearInterval(window._tm);el.textContent=t+" s";window._tm=setInterval(()=>{t--;el.textContent=t>0?t+" s":"Time!";if(t<=0)clearInterval(window._tm)},1000);return}
+ const c=e.target.closest(".cb");
+ if(c){const p=c.parentNode;p.dataset.v=c.dataset.o;p.querySelectorAll(".cb").forEach(x=>x.classList.toggle("on",x===c));p.classList.remove("ok","no");return}
+ const b=e.target.closest("button[data-do]");if(!b)return;
+ const a=b.dataset.do;
+ if(a==="rev"){b.closest(".r").classList.toggle("open");return}
+ const w=b.closest(".w"),f=[...w.querySelectorAll(".ch,input.g")];
+ let ok=0;
+ f.forEach(x=>{
+  const ans=x.dataset.a.split("|"),isC=x.classList.contains("ch");
+  if(a==="key"){if(isC){x.dataset.v=ans[0];x.querySelectorAll(".cb").forEach(y=>y.classList.toggle("on",y.dataset.o===ans[0]))}else x.value=ans[0]}
+  const v=isC?(x.dataset.v||""):x.value;
+  const right=ans.map(norm).includes(norm(v));
+  if(a==="key"||v!==""){x.classList.toggle("ok",right);x.classList.toggle("no",!right)}
+  if(right)ok++;
+ });
+ w.querySelector(".sc").textContent=ok+" / "+f.length;
+});
+const tabs=document.querySelectorAll(".tab");
+function go(n){tabs.forEach(x=>x.setAttribute("aria-selected",x.dataset.l===n));render(n)}
+tabs.forEach(t=>t.addEventListener("click",()=>{location.hash=t.dataset.l;go(t.dataset.l);window.scrollTo(0,0)}));
+const h0=["1","2","3","4"].includes(location.hash.slice(1))?location.hash.slice(1):"1";
+go(h0);
+</script>
+</body>
+</html>
